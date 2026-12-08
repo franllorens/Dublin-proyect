@@ -57,6 +57,7 @@ Abrí http://localhost:8080. Hace falta un servidor porque los `.glb` se cargan 
 
 - Cada plato se ve en 3D sobre una mesa de madera, a tamaño real, con vapor en los platos calientes (eso es lo "4D"). Se gira arrastrando y se hace zoom con pinza o rueda. "Add to order" desde la misma vista.
 - 21 platos usan **modelos de vista previa** armados con código (`buildDish(id)`, 1 unidad = 10 cm).
+- 3 platos son **escaneos reales** de Poly Haven (CC0) y van primeros en la carta, en la categoría "From our bakery" (ids 26–28, marcados "Real scan"): `carrot_cake`, `strawberry_chocolate_cake` y `croissant`, empaquetados en `models/carrot_cake.glb`, `models/choc_cake.glb` y `models/croissant.glb` con texturas JPEG de 1024 px. Se muestran sobre un plato armado en código (opción `plate` de `GLBS`, radio en unidades). Elegidos de la galería de candidatos: https://claude.ai/artifact/FavPXRtRzBRnV63XRJHpXq (22 escaneos gratis; los 19 de Sketchfab, CC BY, piden cuenta para bajarlos).
 - 4 platos usan **modelos 3D descargados** (`GLBS` en el código, escalados a medida real):
   - id 22 Marinated green olives: `IridescentDishWithOlives`, Khronos glTF-Sample-Assets, Eric Chadwick / Wayfair, CC BY 4.0
   - id 23 Lamb shish kebab: `shishkebab.glb`, repo google/model-viewer, Poly by Google, CC BY 2.0
