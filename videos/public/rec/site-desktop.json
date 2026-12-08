@@ -1,0 +1,34 @@
+{
+ "frames": 1018,
+ "duration": 22.32,
+ "marks": [
+  {
+   "label": "hatch-open",
+   "s": 3.48
+  },
+  {
+   "label": "#order",
+   "s": 5.1
+  },
+  {
+   "label": "#find-us",
+   "s": 8.12
+  },
+  {
+   "label": "#menu",
+   "s": 11.13
+  },
+  {
+   "label": "#blend",
+   "s": 16.35
+  },
+  {
+   "label": "#club",
+   "s": 19.37
+  },
+  {
+   "label": "#stories",
+   "s": 22.38
+  }
+ ]
+}

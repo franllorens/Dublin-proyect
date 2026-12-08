@@ -1,0 +1,18 @@
+{
+ "frames": 238,
+ "duration": 8.98,
+ "marks": [
+  {
+   "label": "arrived",
+   "s": 1.19
+  },
+  {
+   "label": "iced",
+   "s": 5.39
+  },
+  {
+   "label": "hot",
+   "s": 7.68
+  }
+ ]
+}

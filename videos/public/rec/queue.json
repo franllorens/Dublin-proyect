@@ -1,0 +1,22 @@
+{
+ "frames": 81,
+ "duration": 8.48,
+ "marks": [
+  {
+   "label": "arrived",
+   "s": 1.51
+  },
+  {
+   "label": "making",
+   "s": 4.15
+  },
+  {
+   "label": "ready",
+   "s": 6.41
+  },
+  {
+   "label": "collected",
+   "s": 8.47
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "frames": 1219,
+ "duration": 25.48,
+ "marks": [
+  {
+   "label": "added",
+   "s": 3
+  },
+  {
+   "label": "placed",
+   "s": 7.48
+  },
+  {
+   "label": "ready",
+   "s": 23.98
+  }
+ ]
+}

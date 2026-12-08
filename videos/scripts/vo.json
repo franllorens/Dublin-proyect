@@ -1,0 +1,63 @@
+{
+  "engine": "kokoro (local, free)",
+  "voice": { "en": "af_heart", "es": "ef_dora" },
+  "lang": { "en": "en-us", "es": "es" },
+  "speed": { "en": 0.96, "es": 0.98 },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "en": "Half past twelve in Sandyford Business Park. The queue at the trailer is getting long, and not everyone has time to wait.",
+      "es": "Doce y media en Sandyford Business Park. La fila del trailer crece, y no todos tienen tiempo para esperar."
+    },
+    {
+      "id": "s02-aoife",
+      "en": "Aoife has a meeting at one. She loves Fallow's flat white, but today the queue just isn't an option.",
+      "es": "Aoife tiene una reunión a la una. Le encanta el flat white de Fallow, pero hoy no puede hacer la fila."
+    },
+    {
+      "id": "s03-order",
+      "en": "So she orders from her desk. A flat white with oat milk, and a banana bread. No app to download. It's right there on Fallow's website.",
+      "es": "Así que pide desde su escritorio. Un flat white con leche de avena y un banana bread. Sin descargar ninguna app: está en la web de Fallow."
+    },
+    {
+      "id": "s04-join",
+      "en": "One more tap, and she's in Fallow Club. The stamp card goes straight into her Apple Wallet, with the first stamp on the house.",
+      "es": "Un toque más, y ya es parte de Fallow Club. La tarjeta de sellos entra directo en su Apple Wallet, con el primer sello de regalo."
+    },
+    {
+      "id": "s05-hatch",
+      "en": "At the hatch, her order is already on the barista's phone. By the time she walks down, it's waiting on the counter.",
+      "es": "En el trailer, su pedido ya está en el teléfono del barista. Cuando ella baja, el café la está esperando en el mostrador."
+    },
+    {
+      "id": "s06-scan",
+      "en": "She walks past the queue. The barista scans her card, and the stamp lands on her phone, with a little message on her lock screen.",
+      "es": "Pasa de largo la fila. El barista escanea su tarjeta, y el sello aparece en su teléfono, con un aviso en la pantalla de bloqueo."
+    },
+    {
+      "id": "s07-story",
+      "en": "Back at her desk, she shares her cup on her Instagram story, with Fallow's sticker. Fallow sends her a message with a link, and that's another stamp. Her whole office just saw Fallow, for free.",
+      "es": "De vuelta en su escritorio, comparte su café en una historia de Instagram, con el sticker de Fallow. Fallow le manda un mensaje con un link, y suma otro sello. Toda su oficina acaba de ver a Fallow, gratis."
+    },
+    {
+      "id": "s08-habit",
+      "en": "Nine stamps later, her next coffee is free. So she doesn't try the new place down the road. She comes back, and she brings a colleague.",
+      "es": "Nueve sellos después, su próximo café es gratis. Entonces no prueba el local nuevo de la esquina: vuelve, y trae a un compañero."
+    },
+    {
+      "id": "s09-owner",
+      "en": "And the owner can see who keeps coming back, and who has gone quiet. One message to their lock screen brings them back to the hatch.",
+      "es": "Y el dueño ve quién vuelve y quién dejó de venir. Un mensaje a su pantalla de bloqueo, y vuelven al trailer."
+    },
+    {
+      "id": "s10-maths",
+      "en": "Shorter queues, free word of mouth, and regulars who come back more often. If two hundred members visit just once more a month, at around four euro a coffee, that's eight hundred euro extra, every month.",
+      "es": "Filas más cortas, boca a boca gratis, y clientes que vuelven más seguido. Si doscientos socios vienen solo una vez más por mes, a unos cuatro euros el café, son ochocientos euros más, todos los meses."
+    },
+    {
+      "id": "s11-close",
+      "en": "Fallow Club. Built for coffee to go. Ready to start in three weeks.",
+      "es": "Fallow Club. Pensado para el café para llevar. Listo para empezar en tres semanas."
+    }
+  ]
+}

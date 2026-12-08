@@ -1,0 +1,26 @@
+{
+ "frames": 316,
+ "duration": 11.43,
+ "marks": [
+  {
+   "label": "add",
+   "s": 1.33
+  },
+  {
+   "label": "wallet",
+   "s": 6.54
+  },
+  {
+   "label": "stamp2",
+   "s": 6.74
+  },
+  {
+   "label": "stamp3",
+   "s": 8.66
+  },
+  {
+   "label": "stamp4",
+   "s": 10.45
+  }
+ ]
+}

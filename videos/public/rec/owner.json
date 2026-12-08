@@ -1,0 +1,22 @@
+{
+ "frames": 190,
+ "duration": 14.3,
+ "marks": [
+  {
+   "label": "bars",
+   "s": 4.27
+  },
+  {
+   "label": "lists",
+   "s": 7.09
+  },
+  {
+   "label": "composer",
+   "s": 8.64
+  },
+  {
+   "label": "sent",
+   "s": 14.11
+  }
+ ]
+}

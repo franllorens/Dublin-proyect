@@ -1,0 +1,57 @@
+{
+ "s01-hook": {
+  "file": "vo/es/s01-hook.wav",
+  "seconds": 6.187,
+  "text": "Doce y media en Sandyford Business Park. La fila del trailer crece, y no todos tienen tiempo para esperar."
+ },
+ "s02-aoife": {
+  "file": "vo/es/s02-aoife.wav",
+  "seconds": 5.739,
+  "text": "Aoife tiene una reunión a la una. Le encanta el flat white de Fallow, pero hoy no puede hacer la fila."
+ },
+ "s03-order": {
+  "file": "vo/es/s03-order.wav",
+  "seconds": 7.723,
+  "text": "Así que pide desde su escritorio. Un flat white con leche de avena y un banana bread. Sin descargar ninguna app: está en la web de Fallow."
+ },
+ "s04-join": {
+  "file": "vo/es/s04-join.wav",
+  "seconds": 7.168,
+  "text": "Un toque más, y ya es parte de Fallow Club. La tarjeta de sellos entra directo en su Apple Wallet, con el primer sello de regalo."
+ },
+ "s05-hatch": {
+  "file": "vo/es/s05-hatch.wav",
+  "seconds": 6.581,
+  "text": "En el trailer, su pedido ya está en el teléfono del barista. Cuando ella baja, el café la está esperando en el mostrador."
+ },
+ "s06-scan": {
+  "file": "vo/es/s06-scan.wav",
+  "seconds": 7.275,
+  "text": "Pasa de largo la fila. El barista escanea su tarjeta, y el sello aparece en su teléfono, con un aviso en la pantalla de bloqueo."
+ },
+ "s07-story": {
+  "file": "vo/es/s07-story.wav",
+  "seconds": 11.179,
+  "text": "De vuelta en su escritorio, comparte su café en una historia de Instagram, con el sticker de Fallow. Fallow le manda un mensaje con un link, y suma otro sello. Toda su oficina acaba de ver a Fallow, gratis."
+ },
+ "s08-habit": {
+  "file": "vo/es/s08-habit.wav",
+  "seconds": 7.531,
+  "text": "Nueve sellos después, su próximo café es gratis. Entonces no prueba el local nuevo de la esquina: vuelve, y trae a un compañero."
+ },
+ "s09-owner": {
+  "file": "vo/es/s09-owner.wav",
+  "seconds": 6.004,
+  "text": "Y el dueño ve quién vuelve y quién dejó de venir. Un mensaje a su pantalla de bloqueo, y vuelven al trailer."
+ },
+ "s10-maths": {
+  "file": "vo/es/s10-maths.wav",
+  "seconds": 11.584,
+  "text": "Filas más cortas, boca a boca gratis, y clientes que vuelven más seguido. Si doscientos socios vienen solo una vez más por mes, a unos cuatro euros el café, son ochocientos euros más, todos los meses."
+ },
+ "s11-close": {
+  "file": "vo/es/s11-close.wav",
+  "seconds": 4.629,
+  "text": "Fallow Club. Pensado para el café para llevar. Listo para empezar en tres semanas."
+ }
+}

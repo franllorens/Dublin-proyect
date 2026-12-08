@@ -1,0 +1,57 @@
+{
+ "s01-hook": {
+  "file": "vo/en/s01-hook.wav",
+  "seconds": 7.275,
+  "text": "Half past twelve in Sandyford Business Park. The queue at the trailer is getting long, and not everyone has time to wait."
+ },
+ "s02-aoife": {
+  "file": "vo/en/s02-aoife.wav",
+  "seconds": 6.031,
+  "text": "Aoife has a meeting at one. She loves Fallow's flat white, but today the queue just isn't an option."
+ },
+ "s03-order": {
+  "file": "vo/en/s03-order.wav",
+  "seconds": 8.469,
+  "text": "So she orders from her desk. A flat white with oat milk, and a banana bread. No app to download. It's right there on Fallow's website."
+ },
+ "s04-join": {
+  "file": "vo/en/s04-join.wav",
+  "seconds": 7.445,
+  "text": "One more tap, and she's in Fallow Club. The stamp card goes straight into her Apple Wallet, with the first stamp on the house."
+ },
+ "s05-hatch": {
+  "file": "vo/en/s05-hatch.wav",
+  "seconds": 6.691,
+  "text": "At the hatch, her order is already on the barista's phone. By the time she walks down, it's waiting on the counter."
+ },
+ "s06-scan": {
+  "file": "vo/en/s06-scan.wav",
+  "seconds": 7.31,
+  "text": "She walks past the queue. The barista scans her card, and the stamp lands on her phone, with a little message on her lock screen."
+ },
+ "s07-story": {
+  "file": "vo/en/s07-story.wav",
+  "seconds": 11.294,
+  "text": "Back at her desk, she shares her cup on her Instagram story, with Fallow's sticker. Fallow sends her a message with a link, and that's another stamp. Her whole office just saw Fallow, for free."
+ },
+ "s08-habit": {
+  "file": "vo/en/s08-habit.wav",
+  "seconds": 7.644,
+  "text": "Nine stamps later, her next coffee is free. So she doesn't try the new place down the road. She comes back, and she brings a colleague."
+ },
+ "s09-owner": {
+  "file": "vo/en/s09-owner.wav",
+  "seconds": 7.488,
+  "text": "And the owner can see who keeps coming back, and who has gone quiet. One message to their lock screen brings them back to the hatch."
+ },
+ "s10-maths": {
+  "file": "vo/en/s10-maths.wav",
+  "seconds": 12.189,
+  "text": "Shorter queues, free word of mouth, and regulars who come back more often. If two hundred members visit just once more a month, at around four euro a coffee, that's eight hundred euro extra, every month."
+ },
+ "s11-close": {
+  "file": "vo/en/s11-close.wav",
+  "seconds": 4.029,
+  "text": "Fallow Club. Built for coffee to go. Ready to start in three weeks."
+ }
+}
