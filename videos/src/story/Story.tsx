@@ -489,21 +489,25 @@ const S08: React.FC<{ lang: Lang }> = ({ lang }) => {
       {f >= cut && (
         <AbsoluteFill style={{ opacity: lerp(f, [cut, cut + 8], [0, 1]) }}>
           <Outdoor trailer={{ x: 760, y: 330, w: 1080, cup: 1, inside: <Barista f={f} /> }}>
-            {/* the new place down the road: an A-board pointing the other way */}
-            <g transform="translate(150 760)">
-              <path d="M20 0 L130 0 L150 200 L0 200 Z" fill="#2b2b2b" />
-              <rect x={30} y={18} width={90} height={150} rx={4} fill="#3a3a3a" />
-              <text x={75} y={78} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={19} fill="#f0f0f0">
-                {t.newPlace}
-              </text>
-              <path d="M98 110 H52 M52 110 l14 -12 M52 110 l14 12" stroke="#f0f0f0" strokeWidth={5} fill="none" strokeLinecap="round" />
-            </g>
             <Place x={x} y={1010} h={340}>
               <Person look={AOIFE} pose={f < durationInFrames - 6 ? walk(f) : idle(f, 0)} />
             </Place>
             <Place x={x - 150} y={1000} h={350}>
               <Person look={COLLEAGUE} pose={f < durationInFrames - 6 ? walk(f + 7) : idle(f, 3)} />
             </Place>
+            {/* the new place down the road: an A-board pointing the other way, in front of the walkers */}
+            <g transform="translate(90 790) scale(1.2)">
+              <path d="M20 0 L130 0 L150 200 L0 200 Z" fill="#2b2b2b" />
+              <rect x={30} y={18} width={90} height={150} rx={4} fill="#3a3a3a" />
+              <text x={75} y={62} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={21} fill="#f0f0f0">
+                {t.newPlace.split(" ").map((w, i) => (
+                  <tspan key={w} x={75} dy={i ? 24 : 0}>
+                    {w}
+                  </tspan>
+                ))}
+              </text>
+              <path d="M98 110 H52 M52 110 l14 -12 M52 110 l14 12" stroke="#f0f0f0" strokeWidth={5} fill="none" strokeLinecap="round" />
+            </g>
           </Outdoor>
           <div style={{ position: "absolute", left: 80, top: 70, display: "flex", gap: 14 }}>
             <Clock t={s.friday} dark />
