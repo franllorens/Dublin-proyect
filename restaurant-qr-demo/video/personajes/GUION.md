@@ -1,6 +1,6 @@
 # Video 1: con personajes, en el restaurante
 
-Formato: vertical 9:16, ~38 s, para Reels/TikTok/Shorts.
+Formato: vertical 9:16, ~50 s, para Reels/TikTok/Shorts.
 
 ## Versión animada (hecha)
 
@@ -10,6 +10,10 @@ Composición `Personajes` en `src/Personajes.tsx`. Render: `out/video-personajes
 - Escenarios dibujados (`src/sets.tsx`): la trattoria, la cocina, el living de María y la entrada.
 - Globos de diálogo que se escriben solos, textos tipo TikTok arriba y las pantallas reales de la app que salen del celular (`src/overlays.tsx`).
 - Sonido sintetizado (`public/per/`): vals de trattoria con cuerdas pulsadas, efectos y "voces" de sílabas por personaje. Se regenera con `python3 tools/sonidos.py public/per 40`.
+- Gancho: arranca con la torta en 3D apareciendo sobre la mesa, los dos sorprendidos y el texto "Clientes que vuelven solos".
+- Voz en off de un locutor rioplatense (`public/per/vo0.wav` a `vo8.wav`, una por escena), generada con `openai/gpt-audio` (voz `ash`) por OpenRouter. Textos en `tools/locucion.txt`; para rehacer una: `python3 tools/locucion.py "texto" crudo.wav ash`, después recortar silencios, acelerar 1,1× y normalizar:
+  `ffmpeg -i crudo.wav -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.1,highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5,aresample=44100" -ac 2 public/per/voN.wav`.
+  Si cambia la duración de una toma, ajustar su escena en `P_SCENES`. La música va baja (0,11) para que se entienda el locutor.
 - La protagonista se llama María porque las pantallas de la app dicen "Mary".
 
 Render: `npx remotion render Personajes out/video-personajes-resto-qr.mp4` (en la nube, con `--browser-executable` apuntando al Chrome headless preinstalado).

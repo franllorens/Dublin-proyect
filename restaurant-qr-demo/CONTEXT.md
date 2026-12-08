@@ -97,6 +97,6 @@ Abrí http://localhost:8080. Hace falta un servidor porque los `.glb` se cargan 
 Proyecto de Remotion con dos composiciones verticales (1080×1920):
 
 - `SaasDemo`: demo SaaS de 34 s con capturas reales de la app. Render en `video/out/demo-saas-resto-qr.mp4`.
-- `Personajes`: video animado de 38 s con personajes ilustrados en la trattoria (María, Tomás, el mozo Lucas, la cocinera y Lía, la dueña), con las pantallas reales de la app. Render en `video/out/video-personajes-resto-qr.mp4`. Guion y detalles en `video/personajes/GUION.md`.
+- `Personajes`: video animado de ~50 s con locutor en off y personajes ilustrados en la trattoria (María, Tomás, el mozo Lucas, la cocinera y Lía, la dueña), con las pantallas reales de la app. Render en `video/out/video-personajes-resto-qr.mp4`. Guion y detalles en `video/personajes/GUION.md`.
 
 `out/` y `node_modules/` no se suben. En la nube, renderizar con `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.

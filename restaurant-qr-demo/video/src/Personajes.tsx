@@ -15,7 +15,10 @@ import {C, sans} from './ui';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-export const P_SCENES = [165, 165, 130, 150, 150, 165, 165, 130];
+/** Scene lengths: hook, 7 story scenes, closing card. Each fits its voice-over line. */
+export const P_SCENES = [150, 205, 165, 135, 180, 195, 165, 205, 180];
+/** Voice-over start inside each scene. */
+const VO_AT = [2, 8, 8, 8, 8, 8, 8, 8, 8];
 const T = 10;
 export const PERSONAJES_DURATION = P_SCENES.reduce((a, b) => a + b, 0) - T * (P_SCENES.length - 1);
 
@@ -40,6 +43,44 @@ const Stage = ({children}: {readonly children: ReactNode}) => (
 const REST: Arm = [16, -62];
 const SEAT_Y = 1180;
 const S = 1.15;
+
+/* ---------------- 0. Hook ---------------- */
+const Hook = () => {
+	const f = useCurrentFrame();
+	const holo = num(f, [0, 10], [0.2, 1]);
+	const amazed = (seed: number, look: number, lean: number): Pose => ({
+		armL: REST,
+		armR: REST,
+		look,
+		lookY: 1,
+		lean,
+		eyes: f > 100 ? 'happy' : 'wide',
+		brow: f > 100 ? 4 : 14,
+		mouth: f > 100 ? 'open' : 'o',
+		bounce: f > 100 ? Math.abs(Math.sin(f / 3)) * 8 : 0,
+		seed,
+	});
+	return (
+		<AbsoluteFill>
+			<Cam from={1.32} to={1.12} ox={540} oy={1180} dur={150}>
+				<Stage>
+					<Trattoria />
+					<Person look={MARIA} pose={{...amazed(1, 1, 7), armR: [22, -128], handR: <HandPhone rot={-20} />}} x={300} y={SEAT_Y} s={S} />
+					<Person look={TOMAS} pose={amazed(4, -1, -7)} x={780} y={SEAT_Y} s={S} />
+					<Table />
+					<g transform={`translate(0 ${(1 - holo) * 50})`}>
+						<Cake x={540} y={1330} s={0.75 + 0.1 * holo + 0.02 * Math.sin(f / 6)} holo={1} />
+					</g>
+					<Sparkles x={540} y={1220} at={0} n={14} spread={260} />
+					<Sparkles x={540} y={1200} at={45} n={10} spread={200} />
+				</Stage>
+			</Cam>
+			<AbsoluteFill style={{background: '#fff', opacity: interpolate(f, [0, 5], [0.3, 0], clamp)}} />
+			<Sticker lines={['Clientes que', 'vuelven solos']} at={-4} gap={4} />
+			<Sfx src="sparkle" at={0} volume={0.27} />
+		</AbsoluteFill>
+	);
+};
 
 /* ---------------- 1. The QR ---------------- */
 const L1 = '¿Me regalan una entrada? ¡Dale!';
@@ -83,9 +124,9 @@ const Scan = () => {
 			</Cam>
 			<PhonePop screen="02_oferta" at={66} until={158} from={hand} to={{x: 770, y: 1470}} taps={[{x: 0.5, y: 0.81, at: 104}]} />
 			<Bubble text={L1} at={84} dur={66} x={330} y={650} voice="maria" />
-			<Sticker lines={['Cómo este restó', 'hace que vuelvas']} />
-			<Sfx src="scan" at={38} volume={0.6} />
-			<Sfx src="msg" at={70} volume={0.5} />
+			<Sticker lines={['Escanea el QR', 'y le regalan una entrada']} />
+			<Sfx src="scan" at={38} volume={0.36} />
+			<Sfx src="msg" at={70} volume={0.3} />
 		</AbsoluteFill>
 	);
 };
@@ -140,8 +181,8 @@ const Ar = () => {
 			<Bubble text={L2a} at={44} dur={50} x={770} y={650} side="right" voice="tomas" />
 			<Bubble text={L2b} at={98} dur={58} x={320} y={650} voice="maria" />
 			<Sticker lines={['La carta en 3D,', 'sobre tu mesa']} />
-			<Sfx src="sparkle" at={10} volume={0.5} />
-			<Sfx src="whoosh" at={0} volume={0.45} dur={15} />
+			<Sfx src="sparkle" at={10} volume={0.3} />
+			<Sfx src="whoosh" at={0} volume={0.27} dur={15} />
 		</AbsoluteFill>
 	);
 };
@@ -205,9 +246,9 @@ const Cocina = () => {
 			</Cam>
 			<Bubble text={L3} at={34} dur={60} x={380} y={560} voice="cook" />
 			<Sticker lines={['El pedido entra', 'directo a cocina']} />
-			<Sfx src="whoosh" at={0} volume={0.45} dur={15} />
-			<Sfx src="ding" at={12} volume={0.6} />
-			<Sfx src="flame" at={80} volume={0.7} />
+			<Sfx src="whoosh" at={0} volume={0.27} dur={15} />
+			<Sfx src="ding" at={12} volume={0.36} />
+			<Sfx src="flame" at={80} volume={0.42} />
 		</AbsoluteFill>
 	);
 };
@@ -271,8 +312,8 @@ const Postre = () => {
 			</Cam>
 			<Bubble text={L4} at={58} dur={62} x={830} y={575} side="right" voice="lucas" />
 			<Sticker lines={['La IA sugirió el postre', '(y vendió más)']} />
-			<Sfx src="whoosh" at={0} volume={0.45} dur={15} />
-			<Sfx src="pop" at={46} volume={0.6} dur={10} />
+			<Sfx src="whoosh" at={0} volume={0.27} dur={15} />
+			<Sfx src="pop" at={46} volume={0.36} dur={10} />
 		</AbsoluteFill>
 	);
 };
@@ -334,9 +375,9 @@ const Pago = () => {
 			<Notice at={50} until={140} x={720} y={1080} w={560} icon="$" title="Propina recibida" body="+$13.20 · Mesa 7" />
 			<Bubble text={L5} at={78} dur={60} x={830} y={575} side="right" voice="lucas" />
 			<Sticker lines={['Pagan desde la mesa', 'y la propina llega sola']} />
-			<Sfx src="whoosh" at={0} volume={0.45} dur={15} />
-			<Sfx src="cash" at={24} volume={0.55} />
-			<Sfx src="buzz" at={48} volume={0.6} />
+			<Sfx src="whoosh" at={0} volume={0.27} dur={15} />
+			<Sfx src="cash" at={24} volume={0.33} />
+			<Sfx src="buzz" at={48} volume={0.36} />
 		</AbsoluteFill>
 	);
 };
@@ -376,9 +417,9 @@ const Casa = () => {
 			<PhonePop screen="18_wa" at={30} until={158} from={hand} to={{x: 790, y: 1330}} taps={[{x: 0.5, y: 0.915, at: 140}]} />
 			<Bubble text={L6} at={90} dur={66} x={380} y={740} voice="maria" />
 			<Sticker lines={['3 días después…', 'le llega esto']} gap={26} />
-			<Sfx src="whoosh" at={0} volume={0.45} dur={15} />
-			<Sfx src="buzz" at={18} volume={0.6} />
-			<Sfx src="msg" at={28} volume={0.6} />
+			<Sfx src="whoosh" at={0} volume={0.27} dur={15} />
+			<Sfx src="buzz" at={18} volume={0.36} />
+			<Sfx src="msg" at={28} volume={0.36} />
 		</AbsoluteFill>
 	);
 };
@@ -441,9 +482,9 @@ const Vuelven = () => {
 				<Img src={staticFile('shots/side_kpis.png')} style={{width: 1000, borderRadius: 24, boxShadow: '0 20px 50px rgba(0,0,0,.4)'}} />
 			</div>
 			<Sticker lines={['Y vuelven.', 'Y ya los conocen.']} />
-			<Sfx src="whoosh" at={0} volume={0.45} dur={15} />
-			<Sfx src="bell" at={4} volume={0.6} dur={2 * fps} />
-			<Sfx src="pop" at={96} volume={0.5} dur={10} />
+			<Sfx src="whoosh" at={0} volume={0.27} dur={15} />
+			<Sfx src="bell" at={4} volume={0.36} dur={2 * fps} />
+			<Sfx src="pop" at={96} volume={0.3} dur={10} />
 		</AbsoluteFill>
 	);
 };
@@ -452,9 +493,10 @@ const tr = linearTiming({durationInFrames: T});
 
 export const Personajes = () => {
 	const {fps} = useVideoConfig();
-	const scenes = [Scan, Ar, Cocina, Postre, Pago, Casa, Vuelven];
+	const scenes = [Hook, Scan, Ar, Cocina, Postre, Pago, Casa, Vuelven];
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	const trans: TransitionPresentation<any>[] = [
+		fade(),
 		slide({direction: 'from-right'}),
 		wipe({direction: 'from-left'}),
 		wipe({direction: 'from-right'}),
@@ -469,18 +511,20 @@ export const Personajes = () => {
 				{scenes.flatMap((Scene, i) => [
 					<TransitionSeries.Sequence key={`s${i}`} durationInFrames={P_SCENES[i]}>
 						<Scene />
+						<Sfx src={`vo${i}`} at={VO_AT[i]} volume={1} dur={P_SCENES[i]} />
 					</TransitionSeries.Sequence>,
 					<TransitionSeries.Transition key={`t${i}`} presentation={trans[i]} timing={tr} />,
 				])}
-				<TransitionSeries.Sequence durationInFrames={P_SCENES[7]}>
+				<TransitionSeries.Sequence durationInFrames={P_SCENES[8]}>
 					<Cta />
-					<Sfx src="whoosh" at={0} volume={0.45} dur={15} />
+					<Sfx src="vo8" at={VO_AT[8]} volume={1} dur={P_SCENES[8]} />
+					<Sfx src="whoosh" at={0} volume={0.27} dur={15} />
 				</TransitionSeries.Sequence>
 			</TransitionSeries>
 			<Progress />
 			<Audio
 				src={staticFile('per/music.wav')}
-				volume={(f) => interpolate(f, [0, fps, PERSONAJES_DURATION - fps, PERSONAJES_DURATION], [0, 0.32, 0.32, 0], clamp)}
+				volume={(f) => interpolate(f, [0, fps, PERSONAJES_DURATION - fps, PERSONAJES_DURATION], [0, 0.11, 0.11, 0], clamp)}
 			/>
 		</AbsoluteFill>
 	);

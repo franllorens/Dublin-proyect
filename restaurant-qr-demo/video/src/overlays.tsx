@@ -85,8 +85,8 @@ export const Bubble = ({
 					<rect x={0} y={-6} width={62} height={10} fill="#fff" />
 				</svg>
 			</div>
-			<Sfx src="pop" at={at} volume={0.5} dur={10} />
-			<Sfx src={`voice_${voice}`} at={at + 3} volume={0.32} dur={tf - 3} />
+			<Sfx src="pop" at={at} volume={0.3} dur={10} />
+			<Sfx src={`voice_${voice}`} at={at + 3} volume={0.07} dur={tf - 3} />
 		</>
 	);
 };
