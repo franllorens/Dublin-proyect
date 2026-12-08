@@ -30,10 +30,10 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages project create restaurant-qr-demo --production-branch main
+          command: pages project create resto-qr-workflowers --production-branch main
       - uses: cloudflare/wrangler-action@v3
         if: env.HAS_CLOUDFLARE == 'true'
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy restaurant-qr-demo/site --project-name restaurant-qr-demo --branch main
+          command: pages deploy restaurant-qr-demo/site --project-name resto-qr-workflowers --branch main

@@ -16,7 +16,7 @@ Origen: un reel de @TELOTREE ("Restaurant automation system", restó ficticio "B
 | Modelos 3D descargados | `site/models/*.glb` |
 | Modelos para la cámara AR (uno por plato, en metros) | `site/models/ar/<id>.glb` |
 | Cabeceras para Cloudflare Pages | `site/_headers` |
-| Deploy automático | `.github/workflows/deploy-restaurant-demo.yml` (proyecto `restaurant-qr-demo` en Cloudflare Pages, https://restaurant-qr-demo.pages.dev; se publica con push a `main` o a `claude/friendly-mendel-t9zpm0`) |
+| Deploy automático | `.github/workflows/deploy-restaurant-demo.yml` (proyecto `resto-qr-workflowers` en Cloudflare Pages, https://resto-qr-workflowers.pages.dev; el nombre `restaurant-qr-demo` ya lo usa otra cuenta de Cloudflare; se publica con push a `main` o a `claude/friendly-mendel-t9zpm0`) |
 | Artefacto en inglés (público) | https://claude.ai/artifact/F5A3t2ydByjas8Xw8sawhV |
 | Artefacto en español (versión vieja, sin pedido a cocina, sin pago ni AR) | https://claude.ai/artifact/StNGCeX7XkjsJPGXsyarE7 |
 | Whiteboard con el plan (en español) | https://claude.ai/artifact/1nqZDT7yAwgxRGZP4a12jh |
