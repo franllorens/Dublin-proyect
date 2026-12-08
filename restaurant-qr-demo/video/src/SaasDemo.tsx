@@ -175,7 +175,7 @@ const Owner = () => (
 	</AbsoluteFill>
 );
 
-const Cta = () => {
+export const Cta = () => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	return (
@@ -288,7 +288,7 @@ const Cta = () => {
 	);
 };
 
-const Progress = () => {
+export const Progress = () => {
 	const frame = useCurrentFrame();
 	const {durationInFrames} = useVideoConfig();
 	return (

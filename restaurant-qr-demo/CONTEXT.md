@@ -91,3 +91,12 @@ Abrí http://localhost:8080. Hace falta un servidor porque los `.glb` se cargan 
 - Todo el estado vive en el objeto `S`. `render()` redibuja el celular (`#scr`) y el panel (`renderSide()`) en cada cambio, y conserva el foco, el texto escrito y el scroll.
 - La vista AR (`#arv`) está fuera de `#scr`, así los re-render no la destruyen.
 - Datos de ejemplo: carta (`MENU`), contactos (`SEED`), notas por paso (`NOTES`). Todo es inventado salvo los créditos de los modelos.
+
+## Videos para redes (`video/`)
+
+Proyecto de Remotion con dos composiciones verticales (1080×1920):
+
+- `SaasDemo`: demo SaaS de 34 s con capturas reales de la app. Render en `video/out/demo-saas-resto-qr.mp4`.
+- `Personajes`: video animado de 38 s con personajes ilustrados en la trattoria (María, Tomás, el mozo Lucas, la cocinera y Lía, la dueña), con las pantallas reales de la app. Render en `video/out/video-personajes-resto-qr.mp4`. Guion y detalles en `video/personajes/GUION.md`.
+
+`out/` y `node_modules/` no se suben. En la nube, renderizar con `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
