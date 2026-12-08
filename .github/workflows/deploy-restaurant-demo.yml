@@ -2,7 +2,7 @@ name: Deploy restaurant QR demo to Cloudflare Pages
 
 on:
   push:
-    branches: [main, claude/friendly-mendel-t9zpm0]
+    branches: [main]
     paths: ["restaurant-qr-demo/site/**", ".github/workflows/deploy-restaurant-demo.yml"]
   workflow_dispatch:
 
