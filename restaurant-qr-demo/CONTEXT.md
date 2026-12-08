@@ -1,0 +1,89 @@
+# Restaurant QR Demo: contexto completo
+
+Documento de traspaso para seguir este proyecto en Claude Code. Resume todo lo decidido en el chat donde se armó la demo (7–8 dic 2026). Leelo antes de tocar `site/index.html`.
+
+## Qué es
+
+Demo de venta de un **sistema de fidelización y pedidos con QR para restaurantes**, pensado como módulo "Restó" del CRM v3 de Workflowers. El comensal escanea el QR de la mesa y recorre un circuito que lo hace pedir más, pagar desde la mesa, dejar reseña y volver.
+
+Origen: un reel de @TELOTREE ("Restaurant automation system", restó ficticio "Bella Casa") que muestra el circuito QR → oferta → código → menú con IA → reseña → recordatorios → puntos → referidos. La demo copia la idea del flujo, no el diseño ni la marca.
+
+## Dónde está cada cosa
+
+| Qué | Dónde |
+| --- | --- |
+| Demo (un solo HTML, sin build) | `site/index.html` |
+| Modelos 3D descargados | `site/models/*.glb` |
+| Cabeceras para Cloudflare Pages | `site/_headers` |
+| Deploy automático | `.github/workflows/deploy-restaurant-demo.yml` (proyecto `restaurant-qr-demo` en Cloudflare Pages) |
+| Artefacto en inglés (público) | https://claude.ai/artifact/F5A3t2ydByjas8Xw8sawhV |
+| Artefacto en español (versión vieja, sin pedido a cocina, sin pago ni AR) | https://claude.ai/artifact/StNGCeX7XkjsJPGXsyarE7 |
+| Whiteboard con el plan (en español) | https://claude.ai/artifact/1nqZDT7yAwgxRGZP4a12jh |
+
+`site/index.html` es la versión más nueva. Es la misma demo que el artefacto en inglés, más el botón de cámara AR real (ver abajo). El artefacto carga los modelos desde URLs `/_blob/...`; este archivo los carga desde `models/`.
+
+## Cómo correrla
+
+```bash
+cd restaurant-qr-demo/site
+python3 -m http.server 8080   # o cualquier servidor estático
+```
+
+Abrí http://localhost:8080. Hace falta un servidor porque los `.glb` se cargan por fetch (con `file://` no anda). Librerías por CDN: three.js r128 (cdnjs), `GLTFLoader`, `RoomEnvironment` y `GLTFExporter` de `three@0.128.0/examples/js` (jsDelivr), y `<model-viewer>` 4.0.0 (ajax.googleapis.com), que se carga recién al abrir la vista AR.
+
+## Flujo del comensal (10 pasos, chips arriba)
+
+1. **Escaneo**: tent de mesa con QR (mesa 7).
+2. **Oferta**: antes de mostrar la carta aparece "¿Querés una entrada gratis en tu próxima visita?".
+3. **Datos**: nombre, WhatsApp, email opcional, cumpleaños y consentimiento explícito para recibir mensajes. Botón "Fill with sample details".
+4. **Cupón**: código único (iniciales + 4 caracteres), válido 14 días.
+5. **Carta con IA**: carta por categorías y chat con respuestas por reglas (alérgenos, sin gluten, vegetariano, pollo, recomendaciones). **No hay un LLM conectado.** Cada plato tiene "View on your table" (AR).
+6. **Pedido**: "Send to kitchen now" o "I'll order with my server" (muestra la pantalla al mozo). Las tandas pasan solas de "Sent to kitchen" a "Preparing" y a "Served" (simulado con timers). **Upsell por pasos**: después de cada pedido la IA ofrece el siguiente: entrada → principal (con Malbec si pidió carne; risotto si todo fue vegetariano) → postre → café → "Anything else?" (limoncello). El botón "Order" manda el plato directo a cocina. "Not right now" deja de insistir hasta el próximo pedido.
+7. **Pago y propina**: cuenta detallada, botón separado para la propina del mozo (Lucas: 10/15/18/20%, monto propio o nada) y botón de pago (tarjeta o billetera del celular, simulado). Si paga sin propina, puede dejarla después.
+8. **Reseña**: estrellas y texto, se publica en Google **para todos** (sin filtrar por estrellas, porque Google lo prohíbe). Las de 3 o menos además le llegan al dueño en privado.
+9. **WhatsApp**: mensajes automáticos (día 7 recordatorio, 7 días antes del cumpleaños, día 12 último aviso). Botón para adelantar al siguiente envío.
+10. **Canje y puntos**: el código se valida en caja, suma 50 puntos (120 → 170), barra hacia un postre gratis (200) y oferta de "traé a un amigo" (15% para los dos).
+
+## Panel del dueño (columna derecha; en celular, pestaña "Owner")
+
+- Nota que explica cada paso, pensada para el pitch.
+- KPIs: contactos captados, ingresos por upsell de IA, cupones canjeados, reseñas nuevas. Base de ejemplo más lo que pasa en la demo.
+- **Live: table 7**: tandas con estado, total de la cuenta, upsells aceptados, propina, pagado o abierto.
+- Validación de cupón en caja. Códigos de ejemplo: `SB-9QZ2`, `DF-2M7K`, `VR-3K6D` activos; `MR-4H8T` canjeado; `JP-5W8N` vencido.
+- Próximos envíos automáticos, últimos contactos (el de la demo aparece resaltado) y comentarios privados.
+
+## Vista AR ("menú 4D")
+
+- Cada plato se ve en 3D sobre una mesa de madera, a tamaño real, con vapor en los platos calientes (eso es lo "4D"). Se gira arrastrando y se hace zoom con pinza o rueda. "Add to order" desde la misma vista.
+- 21 platos usan **modelos de vista previa** armados con código (`buildDish(id)`, 1 unidad = 10 cm).
+- 4 platos usan **modelos 3D descargados** (`GLBS` en el código, escalados a medida real):
+  - id 22 Marinated green olives: `IridescentDishWithOlives`, Khronos glTF-Sample-Assets, Eric Chadwick / Wayfair, CC BY 4.0
+  - id 23 Lamb shish kebab: `shishkebab.glb`, repo google/model-viewer, Poly by Google, CC BY 2.0
+  - id 24 Catch of the day: whole barramundi: `BarramundiFish`, Khronos, Microsoft, CC0
+  - id 25 English breakfast tea: `DiffuseTransmissionTeacup`, Khronos, Poly Haven y Eric Chadwick, CC0
+  - Se optimizaron con gltf-transform (texturas WebP 1024; la taza además simplificada). Los créditos están en la página; si se cambian los modelos, hay que actualizarlos.
+- **Cámara real**: si la página no corre dentro de un iframe (`REAL` en el código), la vista AR muestra "See it on my real table". Exporta el plato a GLB en metros con `GLTFExporter` y lo abre con `<model-viewer>` (`ar-modes="webxr quick-look scene-viewer"`, `ar-scale="fixed"`). Se verificó en escritorio que las medidas salen bien (burrata 0,28 m, kebab 0,34 m, té 0,155 m). **Falta probarlo con la cámara de un celular real**, tanto en iPhone (Quick Look) como en Android con ARCore (WebXR).
+- En el artefacto de claude.ai la cámara no está disponible: ahí la mesa es simulada.
+
+## Decisiones de producto (del plan)
+
+- Construirlo como **módulo del CRM v3** (reusa WhatsApp, colas BullMQ, multi-tenant y Flora), no como producto aparte.
+- MVP en este orden: 1) QR + oferta + código + canje en caja; 2) secuencias de WhatsApp; 3) carta con IA (Flora + carta); 4) puntos y referidos. Pedido a cocina, pago y AR van después, como módulos que suman valor.
+- WhatsApp en vez de SMS, con plantillas aprobadas, costo por mensaje trasladado al restó y opt-in explícito (Ley 25.326 en Argentina).
+- Integración con comandera/POS: lo más caro, se cobra aparte.
+- Precio sugerido: setup + USD 99–149/mes + WhatsApp al costo. Pitch: "Un escaneo, un cliente para siempre."
+- Modelos 3D reales para producción: escanear los 5–8 platos más vendidos con fotogrametría desde el celular, limpiar y alivianar; se cobra como servicio (por plato o por carta).
+
+## Pendientes
+
+- Probar la cámara AR en iPhone y Android sobre la URL de Pages.
+- Reemplazar los modelos descargados por escaneos de platos reales (exportar `.glb`, agregarlos a `GLBS` con su `w` en unidades y su `size`).
+- Portar todo a la demo en español (o hacer la página bilingüe).
+- Conectar la carta con IA a un LLM real (hoy es `answer(q)` por reglas).
+- Pasar la demo a algo mantenible (componentes, datos en JSON) si se va a convertir en producto.
+
+## Notas técnicas
+
+- Todo el estado vive en el objeto `S`. `render()` redibuja el celular (`#scr`) y el panel (`renderSide()`) en cada cambio, y conserva el foco, el texto escrito y el scroll.
+- La vista AR (`#arv`) está fuera de `#scr`, así los re-render no la destruyen.
+- Datos de ejemplo: carta (`MENU`), contactos (`SEED`), notas por paso (`NOTES`). Todo es inventado salvo los créditos de los modelos.

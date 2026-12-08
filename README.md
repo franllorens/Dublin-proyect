@@ -9,6 +9,7 @@ Demo concept para Fallow (Dublín): sitio público mobile-first, club de sellos 
 | `backend/fallow-wallet/` | **La API** de Apple/Google Wallet (Next.js route handlers), pensada para Railway |
 | `data/`, `assets/`, `reference/` | Kit de marca: datos verificados, fotos placeholder, dossier y demo anterior |
 | `PROMPT.md` | El brief |
+| [`restaurant-qr-demo/`](restaurant-qr-demo/) | **Otra demo**: sistema QR para restaurantes con carta en AR. Ver [`restaurant-qr-demo/CONTEXT.md`](restaurant-qr-demo/CONTEXT.md) |
 
 ## Arranque rápido (modo demo, sin cuentas)
 
