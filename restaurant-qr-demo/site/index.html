@@ -313,7 +313,6 @@ textarea{width:100%;font:15px Inter,sans-serif;border:1px solid var(--l);border-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
 <script>
 {
 const MENU=[
@@ -470,10 +469,12 @@ const SCR={
 const HOT=[5,6,7,8,9,10,11,18,19,23,25];
 const REAL=(()=>{try{return window.top===window.self}catch(e){return false}})();
 function loadMV(){if(window.customElements&&customElements.get('model-viewer'))return Promise.resolve();return new Promise((ok,no)=>{const sc=document.createElement('script');sc.type='module';sc.src='https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';sc.onload=()=>customElements.whenDefined('model-viewer').then(ok);sc.onerror=no;document.head.appendChild(sc)})}
-function prepRealAR(dish){if(!REAL)return;const b=$('#camb');if(!b)return;
- loadMV().then(()=>{const T=THREE;if(!T.GLTFExporter)throw 0;const root=new T.Group(),c=dish.clone(true);c.scale.setScalar(1);c.position.set(0,0,0);c.rotation.set(0,0,0);root.add(c);root.scale.setScalar(.1);root.updateMatrixWorld(true);
-  new T.GLTFExporter().parse(root,res=>{const mv=$('#mv');if(!mv)return;const url=URL.createObjectURL(new Blob([res],{type:'model/gltf-binary'}));
-   mv.addEventListener('load',()=>{const ok=mv.canActivateAR;b.disabled=!ok;b.textContent=ok?'See it on my real table':'Open this page on your phone to use the camera'},{once:true});mv.src=url},{binary:true})}).catch(()=>{b.textContent='Camera view unavailable on this device'})}
+function prepRealAR(id){if(!REAL)return;const b=$('#camb');if(!b)return;
+ loadMV().then(()=>{const mv=$('#mv');if(!mv)return;
+  mv.addEventListener('load',()=>{const ok=mv.canActivateAR;b.disabled=!ok;b.textContent=ok?'See it on my real table':'Open this page on your phone to use the camera'},{once:true});
+  mv.addEventListener('error',()=>{b.textContent='Camera view unavailable on this device'},{once:true});
+  mv.addEventListener('ar-status',e=>{const on=e.detail.status==='session-started';mv.style.opacity=on?1:0;mv.style.pointerEvents=on?'auto':'none';if(e.detail.status==='failed'){b.disabled=false;b.textContent='The camera could not start. Tap to try again'}});
+  mv.src='models/ar/'+id+'.glb'}).catch(()=>{b.textContent='Camera view unavailable on this device'})}
 const GLBS={olives:{url:'models/olives.glb',w:2.1,size:'20 cm glass dish',zoom:.7,look:.4,hide:['glassCover']},kebab:{url:'models/kebab.glb',w:3.4,size:'skewers on a 34 cm plate',zoom:1.1,look:.3},fish:{url:'models/fish.glb',w:4.0,size:'45 cm fish on a platter',zoom:1.25,look:.3,rotZ:Math.PI/2,platter:1,base:.075},teacup:{url:'models/teacup.glb',w:1.6,size:'cup and saucer',zoom:.55,look:.3}};
 let AR=null;
 function woodCanvas(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#5f3c24';x.fillRect(0,0,512,512);let s=11;const R=()=>(s=s*16807%2147483647)/2147483647;
@@ -542,8 +543,8 @@ function setupAR(id){
   $('#arh').textContent='Loading the 3D model…';
   if(!T.GLTFLoader){$('#arh').textContent='The 3D model loader could not load here.'}
   else new T.GLTFLoader().load(G.url,g=>{const o=g.scene;o.traverse(n=>{if(G.hide&&G.hide.includes(n.name))n.visible=false;if(n.isMesh){n.castShadow=true;n.receiveShadow=true;if(envTex)(Array.isArray(n.material)?n.material:[n.material]).forEach(mm=>{mm.envMap=envTex;mm.envMapIntensity=.8;mm.needsUpdate=true})}});
-   if(G.rotZ)o.rotation.z=G.rotZ;const wrap=new T.Group();wrap.add(o);wrap.updateMatrixWorld(true);let b=new T.Box3().setFromObject(o);const sz=b.getSize(new T.Vector3());wrap.scale.setScalar(G.w/Math.max(sz.x,sz.z));wrap.updateMatrixWorld(true);b=new T.Box3().setFromObject(wrap);const c=b.getCenter(new T.Vector3());wrap.position.set(-c.x,(G.base||0)-b.min.y,-c.z);dish.add(wrap);ready=true;tr=performance.now();prepRealAR(dish)},undefined,()=>{$('#arh').textContent='Could not load the 3D model.'})}
- if(!G)prepRealAR(dish);
+   if(G.rotZ)o.rotation.z=G.rotZ;const wrap=new T.Group();wrap.add(o);wrap.updateMatrixWorld(true);let b=new T.Box3().setFromObject(o);const sz=b.getSize(new T.Vector3());wrap.scale.setScalar(G.w/Math.max(sz.x,sz.z));wrap.updateMatrixWorld(true);b=new T.Box3().setFromObject(wrap);const c=b.getCenter(new T.Vector3());wrap.position.set(-c.x,(G.base||0)-b.min.y,-c.z);dish.add(wrap);ready=true;tr=performance.now()},undefined,()=>{$('#arh').textContent='Could not load the 3D model.'})}
+ prepRealAR(id);
  dish.scale.setScalar(.001);sc.add(dish);
  const U=dish.userData;$('#arsize').textContent=(G?'Downloaded 3D model · ':'Preview model · ')+'shown at real size: '+U.size;
  let puffs=[];if(HOT.includes(id)){const st=new T.CanvasTexture(steamTex());for(let i=0;i<9;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:st,transparent:true,depthWrite:false,opacity:0}));sp.userData={ph:i/9,x:(Math.random()-.5)*.6,z:(Math.random()-.5)*.6};sc.add(sp);puffs.push(sp)}}

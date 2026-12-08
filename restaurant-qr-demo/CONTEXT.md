@@ -14,8 +14,9 @@ Origen: un reel de @TELOTREE ("Restaurant automation system", restó ficticio "B
 | --- | --- |
 | Demo (un solo HTML, sin build) | `site/index.html` |
 | Modelos 3D descargados | `site/models/*.glb` |
+| Modelos para la cámara AR (uno por plato, en metros) | `site/models/ar/<id>.glb` |
 | Cabeceras para Cloudflare Pages | `site/_headers` |
-| Deploy automático | `.github/workflows/deploy-restaurant-demo.yml` (proyecto `restaurant-qr-demo` en Cloudflare Pages) |
+| Deploy automático | `.github/workflows/deploy-restaurant-demo.yml` (proyecto `restaurant-qr-demo` en Cloudflare Pages, https://restaurant-qr-demo.pages.dev; se publica con push a `main` o a `claude/friendly-mendel-t9zpm0`) |
 | Artefacto en inglés (público) | https://claude.ai/artifact/F5A3t2ydByjas8Xw8sawhV |
 | Artefacto en español (versión vieja, sin pedido a cocina, sin pago ni AR) | https://claude.ai/artifact/StNGCeX7XkjsJPGXsyarE7 |
 | Whiteboard con el plan (en español) | https://claude.ai/artifact/1nqZDT7yAwgxRGZP4a12jh |
@@ -29,7 +30,7 @@ cd restaurant-qr-demo/site
 python3 -m http.server 8080   # o cualquier servidor estático
 ```
 
-Abrí http://localhost:8080. Hace falta un servidor porque los `.glb` se cargan por fetch (con `file://` no anda). Librerías por CDN: three.js r128 (cdnjs), `GLTFLoader`, `RoomEnvironment` y `GLTFExporter` de `three@0.128.0/examples/js` (jsDelivr), y `<model-viewer>` 4.0.0 (ajax.googleapis.com), que se carga recién al abrir la vista AR.
+Abrí http://localhost:8080. Hace falta un servidor porque los `.glb` se cargan por fetch (con `file://` no anda). Librerías por CDN: three.js r128 (cdnjs), `GLTFLoader` y `RoomEnvironment` de `three@0.128.0/examples/js` (jsDelivr), y `<model-viewer>` 4.0.0 (ajax.googleapis.com), que se carga recién al abrir la vista AR.
 
 ## Flujo del comensal (10 pasos, chips arriba)
 
@@ -62,7 +63,9 @@ Abrí http://localhost:8080. Hace falta un servidor porque los `.glb` se cargan 
   - id 24 Catch of the day: whole barramundi: `BarramundiFish`, Khronos, Microsoft, CC0
   - id 25 English breakfast tea: `DiffuseTransmissionTeacup`, Khronos, Poly Haven y Eric Chadwick, CC0
   - Se optimizaron con gltf-transform (texturas WebP 1024; la taza además simplificada). Los créditos están en la página; si se cambian los modelos, hay que actualizarlos.
-- **Cámara real**: si la página no corre dentro de un iframe (`REAL` en el código), la vista AR muestra "See it on my real table". Exporta el plato a GLB en metros con `GLTFExporter` y lo abre con `<model-viewer>` (`ar-modes="webxr quick-look scene-viewer"`, `ar-scale="fixed"`). Se verificó en escritorio que las medidas salen bien (burrata 0,28 m, kebab 0,34 m, té 0,155 m). **Falta probarlo con la cámara de un celular real**, tanto en iPhone (Quick Look) como en Android con ARCore (WebXR).
+- **Cámara real**: si la página no corre dentro de un iframe (`REAL` en el código), la vista AR muestra "See it on my real table". Abre `models/ar/<id>.glb` con `<model-viewer>` (`ar-modes="webxr quick-look scene-viewer"`, `ar-scale="fixed"`): WebXR en Android con ARCore, Scene Viewer en Android sin WebXR y Quick Look en iPhone (model-viewer arma el USDZ solo). Mientras dura la sesión AR, el `<model-viewer>` se hace visible para que se vea su botón de salir.
+  - Los `models/ar/*.glb` se generan con `tools/export-ar-models.js` (Playwright sobre la página servida en local): cada plato exportado con `GLTFExporter` en metros, texturas JPEG de hasta 1024 px. Antes se exportaban en el navegador a una URL `blob:`, pero Scene Viewer es una app aparte y no puede abrir esas URLs: por eso ahora son archivos fijos. **Si cambia un plato en `buildDish` o en `GLBS`, hay que regenerar su archivo.**
+  - Probado en Chromium (escritorio y Pixel 7 emulado): medidas correctas (burrata 0,28 m, kebab 0,34 m, pescado 0,55 m, té 0,155 m) y el intent de Scene Viewer con la URL del archivo. **Falta probarlo con la cámara de un celular real**, en iPhone y en Android.
 - En el artefacto de claude.ai la cámara no está disponible: ahí la mesa es simulada.
 
 ## Decisiones de producto (del plan)
