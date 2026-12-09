@@ -16,9 +16,11 @@ import {C, sans} from './ui';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 /** Scene lengths: hook, 7 story scenes, closing card. Each fits its voice-over line. */
-export const P_SCENES = [150, 205, 165, 135, 180, 195, 165, 205, 180];
+export const P_SCENES = [150, 205, 150, 165, 135, 180, 195, 165, 205, 180];
 /** Voice-over start inside each scene. */
-const VO_AT = [2, 8, 8, 8, 8, 8, 8, 8, 8];
+const VO_AT = [2, 8, 0, 8, 8, 8, 8, 8, 8, 8];
+/** Voice-over file per scene (the Wi-Fi and Wallet scene is told by the characters). */
+const VO: ReadonlyArray<string | null> = ['vo0', 'vo1', null, 'vo2', 'vo3', 'vo4', 'vo5', 'vo6', 'vo7', 'vo8'];
 const T = 10;
 export const PERSONAJES_DURATION = P_SCENES.reduce((a, b) => a + b, 0) - T * (P_SCENES.length - 1);
 
@@ -127,6 +129,75 @@ const Scan = () => {
 			<Sticker lines={['Escanea el QR', 'y le regalan una entrada']} />
 			<Sfx src="scan" at={38} volume={0.36} />
 			<Sfx src="msg" at={70} volume={0.3} />
+		</AbsoluteFill>
+	);
+};
+
+/* ---------------- 1b. Wi-Fi and the Wallet card ---------------- */
+const LWa = '¿Y la clave del Wi‑Fi?';
+const LWb = 'Copiada. ¡Y la tarjeta, al Wallet!';
+const Wallet = () => {
+	const f = useCurrentFrame();
+	const armR: Arm = [22, -128];
+	const hand = handOnScreen(1, armR, 300, SEAT_Y, S);
+	const mPose: Pose = {
+		armL: arm(f, [
+			[30, REST],
+			[38, [30, -150]],
+			[46, [30, -150]],
+			[54, REST],
+			[80, REST],
+			[88, [30, -150]],
+			[96, [30, -150]],
+			[104, REST],
+		]),
+		armR,
+		look: f < 20 ? 0.8 : 0.4,
+		lookY: f < 20 ? 0 : 1,
+		eyes: f > 100 ? 'happy' : 'open',
+		mouth: talking(f, 50, LWb) ? 'talk' : 'smile',
+		tilt: 4,
+		handR: <HandPhone rot={-20} />,
+		seed: 1,
+	};
+	const tPose: Pose = {
+		armL: REST,
+		armR: f > 4 && f < 40 ? [40, -150] : REST,
+		look: -0.8,
+		eyes: f > 104 ? 'happy' : 'open',
+		mouth: talking(f, 6, LWa) ? 'talk' : f > 104 ? 'open' : 'smile',
+		tilt: -3,
+		handR: f > 4 && f < 40 ? <HandPhone rot={10} glow="#3a3a3a" /> : undefined,
+		seed: 4,
+	};
+	return (
+		<AbsoluteFill>
+			<Cam to={1.06} ox={500} oy={1000}>
+				<Stage>
+					<Trattoria />
+					<Person look={MARIA} pose={mPose} x={300} y={SEAT_Y} s={S} />
+					<Person look={TOMAS} pose={tPose} x={780} y={SEAT_Y} s={S} />
+					<Table />
+					<Candle x={560} y={1260} />
+					<QrTent x={175} y={1300} />
+				</Stage>
+			</Cam>
+			<PhonePop
+				screen="02b_wifi"
+				swap={{screen: '04d_added', at: 92}}
+				at={30}
+				until={142}
+				from={hand}
+				to={{x: 780, y: 1470}}
+				taps={[{x: 0.75, y: 0.425, at: 42}, {x: 0.82, y: 0.53, at: 90}]}
+			/>
+			<Bubble text={LWa} at={6} dur={40} x={770} y={650} side="right" voice="tomas" vol={0.2} />
+			<Bubble text={LWb} at={50} dur={70} x={320} y={650} voice="maria" vol={0.2} />
+			<Sticker lines={['Wi‑Fi, carta y tarjeta', 'en el Wallet, sin app']} />
+			<Sfx src="whoosh" at={0} volume={0.27} dur={15} />
+			<Sfx src="pop" at={42} volume={0.4} dur={10} />
+			<Sfx src="sparkle" at={92} volume={0.35} />
+			<Sfx src="msg" at={96} volume={0.4} />
 		</AbsoluteFill>
 	);
 };
@@ -493,10 +564,11 @@ const tr = linearTiming({durationInFrames: T});
 
 export const Personajes = () => {
 	const {fps} = useVideoConfig();
-	const scenes = [Hook, Scan, Ar, Cocina, Postre, Pago, Casa, Vuelven];
+	const scenes = [Hook, Scan, Wallet, Ar, Cocina, Postre, Pago, Casa, Vuelven];
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	const trans: TransitionPresentation<any>[] = [
 		fade(),
+		slide({direction: 'from-right'}),
 		slide({direction: 'from-right'}),
 		wipe({direction: 'from-left'}),
 		wipe({direction: 'from-right'}),
@@ -511,13 +583,13 @@ export const Personajes = () => {
 				{scenes.flatMap((Scene, i) => [
 					<TransitionSeries.Sequence key={`s${i}`} durationInFrames={P_SCENES[i]}>
 						<Scene />
-						<Sfx src={`vo${i}`} at={VO_AT[i]} volume={1} dur={P_SCENES[i]} />
+						{VO[i] ? <Sfx src={VO[i] as string} at={VO_AT[i]} volume={1} dur={P_SCENES[i]} /> : null}
 					</TransitionSeries.Sequence>,
 					<TransitionSeries.Transition key={`t${i}`} presentation={trans[i]} timing={tr} />,
 				])}
-				<TransitionSeries.Sequence durationInFrames={P_SCENES[8]}>
+				<TransitionSeries.Sequence durationInFrames={P_SCENES[9]}>
 					<Cta />
-					<Sfx src="vo8" at={VO_AT[8]} volume={1} dur={P_SCENES[8]} />
+					<Sfx src="vo8" at={VO_AT[9]} volume={1} dur={P_SCENES[9]} />
 					<Sfx src="whoosh" at={0} volume={0.27} dur={15} />
 				</TransitionSeries.Sequence>
 			</TransitionSeries>

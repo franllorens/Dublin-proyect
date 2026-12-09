@@ -29,6 +29,7 @@ export const Bubble = ({
 	y,
 	side = 'left',
 	voice,
+	vol = 0.07,
 }: {
 	readonly text: string;
 	readonly at: number;
@@ -37,6 +38,7 @@ export const Bubble = ({
 	readonly y: number;
 	readonly side?: 'left' | 'right';
 	readonly voice: string;
+	readonly vol?: number;
 }) => {
 	const frame = useCurrentFrame();
 	const t = frame - at;
@@ -86,7 +88,7 @@ export const Bubble = ({
 				</svg>
 			</div>
 			<Sfx src="pop" at={at} volume={0.3} dur={10} />
-			<Sfx src={`voice_${voice}`} at={at + 3} volume={0.07} dur={tf - 3} />
+			<Sfx src={`voice_${voice}`} at={at + 3} volume={vol} dur={tf - 3} />
 		</>
 	);
 };
@@ -140,6 +142,7 @@ export const PhonePop = ({
 	w = 400,
 	taps = [],
 	tilt = 0,
+	swap,
 }: {
 	readonly screen: string;
 	readonly video?: string;
@@ -151,6 +154,7 @@ export const PhonePop = ({
 	readonly w?: number;
 	readonly taps?: readonly Tap[];
 	readonly tilt?: number;
+	readonly swap?: {readonly screen: string; readonly at: number};
 }) => {
 	const frame = useCurrentFrame();
 	if (frame < at || frame > until + 12) return null;
@@ -178,6 +182,12 @@ export const PhonePop = ({
 		>
 			<div style={{position: 'absolute', inset: 0, borderRadius: r, overflow: 'hidden'}}>
 				<Img src={staticFile(`shots/${screen}.png`)} style={{width: w, height: h}} />
+				{swap ? (
+					<Img
+						src={staticFile(`shots/${swap.screen}.png`)}
+						style={{position: 'absolute', inset: 0, width: w, height: h, opacity: interpolate(frame, [swap.at, swap.at + 6], [0, 1], clamp)}}
+					/>
+				) : null}
 				{video ? (
 					<Sequence from={at} layout="none">
 						<Video src={staticFile(video)} muted trimBefore={videoTrim} style={{position: 'absolute', inset: 0, width: w, height: h}} />

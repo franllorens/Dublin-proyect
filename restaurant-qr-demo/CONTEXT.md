@@ -32,18 +32,20 @@ python3 -m http.server 8080   # o cualquier servidor estático
 
 Abrí http://localhost:8080. Hace falta un servidor porque los `.glb` se cargan por fetch (con `file://` no anda). Librerías por CDN: three.js r128 (cdnjs), `GLTFLoader` y `RoomEnvironment` de `three@0.128.0/examples/js` (jsDelivr), y `<model-viewer>` 4.0.0 (ajax.googleapis.com), que se carga recién al abrir la vista AR.
 
-## Flujo del comensal (10 pasos, chips arriba)
+## Flujo del comensal (11 pasos, chips arriba)
 
 1. **Escaneo**: tent de mesa con QR (mesa 7).
-2. **Oferta**: antes de mostrar la carta aparece "¿Querés una entrada gratis en tu próxima visita?".
-3. **Datos**: nombre, WhatsApp, email opcional, cumpleaños y consentimiento explícito para recibir mensajes. Botón "Fill with sample details".
-4. **Cupón**: código único (iniciales + 4 caracteres), válido 14 días.
-5. **Carta con IA**: carta por categorías y chat con respuestas por reglas (alérgenos, sin gluten, vegetariano, pollo, recomendaciones). **No hay un LLM conectado.** Cada plato tiene "View on your table" (AR).
-6. **Pedido**: "Send to kitchen now" o "I'll order with my server" (muestra la pantalla al mozo). Las tandas pasan solas de "Sent to kitchen" a "Preparing" y a "Served" (simulado con timers). **Upsell por pasos**: después de cada pedido la IA ofrece el siguiente: entrada → principal (con Malbec si pidió carne; risotto si todo fue vegetariano) → postre → café → "Anything else?" (limoncello). El botón "Order" manda el plato directo a cocina. "Not right now" deja de insistir hasta el próximo pedido.
-7. **Pago y propina**: cuenta detallada, botón separado para la propina del mozo (Lucas: 10/15/18/20%, monto propio o nada) y botón de pago (tarjeta o billetera del celular, simulado). Si paga sin propina, puede dejarla después.
-8. **Reseña**: estrellas y texto, se publica en Google **para todos** (sin filtrar por estrellas, porque Google lo prohíbe). Las de 3 o menos además le llegan al dueño en privado.
-9. **WhatsApp**: mensajes automáticos (día 7 recordatorio, 7 días antes del cumpleaños, día 12 último aviso). Botón para adelantar al siguiente envío.
-10. **Canje y puntos**: el código se valida en caja, suma 50 puntos (120 → 170), barra hacia un postre gratis (200) y oferta de "traé a un amigo" (15% para los dos).
+2. **Home de la mesa**: la primera pantalla después de escanear. Cabecera bordó de Nonna Lia y accesos a la carta (con 3D y la IA), el **Wi‑Fi** (un toque copia la contraseña, `WIFI` en el código), la **tarjeta de fidelidad** ("Add to Wallet"), "How was tonight?" y botones de reseña en Google, Instagram y pagar. Es la razón para escanear aunque no se pida nada. El pill "Table 7" de la cabecera vuelve a esta pantalla desde cualquier paso.
+   - **Tarjeta en Apple Wallet (simulada)**: abre una vista tipo Wallet con la tarjeta (sellos de visitas, 8 de 8 = postre gratis; puntos; socio; el cupón y su código si ya dejó los datos; QR). "Add to Apple Wallet" la guarda con una animación; también está en la pantalla del cupón. Para hacerla real hace falta una cuenta de Apple Developer (USD 99/año) y un servidor que firme los `.pkpass`; Google Wallet tiene su equivalente. Una tarjeta real puede aparecer en la pantalla bloqueada cerca del restó y actualizarse sola.
+3. **Oferta**: a los 1,6 s de entrar a la home (o al tocar el paso) aparece por encima "¿Querés una entrada gratis en tu próxima visita?".
+4. **Datos**: nombre, WhatsApp, email opcional, cumpleaños y consentimiento explícito para recibir mensajes. Botón "Fill with sample details".
+5. **Cupón**: código único (iniciales + 4 caracteres), válido 14 días.
+6. **Carta con IA**: carta por categorías y chat con respuestas por reglas (alérgenos, sin gluten, vegetariano, pollo, recomendaciones). **No hay un LLM conectado.** Cada plato tiene "View on your table" (AR).
+7. **Pedido**: "Send to kitchen now" o "I'll order with my server" (muestra la pantalla al mozo). Las tandas pasan solas de "Sent to kitchen" a "Preparing" y a "Served" (simulado con timers). **Upsell por pasos**: después de cada pedido la IA ofrece el siguiente: entrada → principal (con Malbec si pidió carne; risotto si todo fue vegetariano) → postre → café → "Anything else?" (limoncello). El botón "Order" manda el plato directo a cocina. "Not right now" deja de insistir hasta el próximo pedido.
+8. **Pago y propina**: cuenta detallada, botón separado para la propina del mozo (Lucas: 10/15/18/20%, monto propio o nada) y botón de pago (tarjeta o billetera del celular, simulado). Si paga sin propina, puede dejarla después.
+9. **Reseña**: estrellas y texto, se publica en Google **para todos** (sin filtrar por estrellas, porque Google lo prohíbe). Las de 3 o menos además le llegan al dueño en privado.
+10. **WhatsApp**: mensajes automáticos (día 7 recordatorio, 7 días antes del cumpleaños, día 12 último aviso). Botón para adelantar al siguiente envío.
+11. **Canje y puntos**: el código se valida en caja, suma 50 puntos (120 → 170), barra hacia un postre gratis (200) y oferta de "traé a un amigo" (15% para los dos).
 
 ## Panel del dueño (columna derecha; en celular, pestaña "Owner")
 
@@ -96,7 +98,7 @@ Abrí http://localhost:8080. Hace falta un servidor porque los `.glb` se cargan 
 
 Proyecto de Remotion con dos composiciones verticales (1080×1920):
 
-- `SaasDemo`: demo SaaS de 34 s con capturas reales de la app. Render en `video/out/demo-saas-resto-qr.mp4`.
-- `Personajes`: video animado de ~50 s con locutor en off y personajes ilustrados en la trattoria (María, Tomás, el mozo Lucas, la cocinera y Lía, la dueña), con las pantallas reales de la app. Render en `video/out/video-personajes-resto-qr.mp4`. Guion y detalles en `video/personajes/GUION.md`.
+- `SaasDemo`: demo SaaS de ~40 s con capturas reales de la app. Render en `video/out/demo-saas-resto-qr.mp4`.
+- `Personajes`: video animado de ~55 s con locutor en off y personajes ilustrados en la trattoria (María, Tomás, el mozo Lucas, la cocinera y Lía, la dueña), con las pantallas reales de la app. Render en `video/out/video-personajes-resto-qr.mp4`. Guion y detalles en `video/personajes/GUION.md`.
 
 `out/` y `node_modules/` no se suben. En la nube, renderizar con `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.

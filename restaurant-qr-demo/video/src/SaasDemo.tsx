@@ -17,7 +17,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const out = Easing.bezier(0.16, 1, 0.3, 1);
 
 /** Scene lengths in frames (30 fps). Transitions overlap 12 frames each. */
-export const SCENES = [120, 105, 105, 135, 120, 105, 120, 160, 140];
+export const SCENES = [120, 105, 105, 105, 110, 135, 120, 105, 120, 160, 140];
 export const T = 12;
 export const SAAS_DURATION =
 	SCENES.reduce((a, b) => a + b, 0) - T * (SCENES.length - 1);
@@ -230,7 +230,7 @@ export const Cta = () => {
 					opacity: interpolate(frame, [30, 42], [0, 1], clamp),
 				}}
 			>
-				QR, carta con IA y 3D, pedidos, pagos, reseñas y WhatsApp en un solo sistema.
+				QR, carta con IA y 3D, pedidos, pagos, tarjeta en el Wallet, reseñas y WhatsApp en un solo sistema.
 			</div>
 			<div
 				style={{
@@ -330,27 +330,49 @@ export const SaasDemo = () => {
 					<Step
 						step="1 · El QR"
 						title="Escanea el QR"
-						sub="de la mesa y le regalás una entrada para su próxima visita."
-						screens={['01_mesa', '02_oferta']}
+						sub="y se abre su mesa: carta, Wi‑Fi y reseña, sin bajar ninguna app."
+						screens={['01_mesa', '02a_home']}
 						swapAt={52}
-						taps={[{x: 0.5, y: 0.68, at: 46}, {x: 0.5, y: 0.81, at: 88}]}
+						taps={[{x: 0.5, y: 0.68, at: 46}]}
 					/>
 				</TransitionSeries.Sequence>
 				<TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={tr} />
-				<TransitionSeries.Sequence name="2 Cupón" durationInFrames={SCENES[2]}>
+				<TransitionSeries.Sequence name="2 Regalo" durationInFrames={SCENES[2]}>
 					<Step
-						step="2 · Sus datos"
+						step="2 · El regalo"
+						title="Wi‑Fi al toque, y un regalo"
+						sub="una entrada gratis para su próxima visita."
+						screens={['02b_wifi', '02_oferta']}
+						swapAt={50}
+						taps={[{x: 0.75, y: 0.425, at: 18}, {x: 0.5, y: 0.81, at: 88}]}
+					/>
+				</TransitionSeries.Sequence>
+				<TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={tr} />
+				<TransitionSeries.Sequence name="2 Cupón" durationInFrames={SCENES[3]}>
+					<Step
+						step="3 · Sus datos"
 						title="Deja su WhatsApp"
 						sub="y recibe un cupón único al instante."
-						screens={['03_datos', '04_cupon']}
+						screens={['03_datos', '04b_cupon']}
 						swapAt={50}
 						taps={[{x: 0.5, y: 0.757, at: 44}]}
 					/>
 				</TransitionSeries.Sequence>
 				<TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={tr} />
-				<TransitionSeries.Sequence name="3 Carta 3D" durationInFrames={SCENES[3]}>
+				<TransitionSeries.Sequence name="4 Wallet" durationInFrames={SCENES[4]}>
 					<Step
-						step="3 · La carta"
+						step="4 · Su tarjeta"
+						title="Su tarjeta, en el Wallet"
+						sub="Sellos, puntos y el cupón. Aparece en su celular al pasar cerca del restó."
+						screens={['04b_cupon', '04d_added']}
+						swapAt={50}
+						taps={[{x: 0.5, y: 0.473, at: 44}]}
+					/>
+				</TransitionSeries.Sequence>
+				<TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={tr} />
+				<TransitionSeries.Sequence name="3 Carta 3D" durationInFrames={SCENES[5]}>
+					<Step
+						step="5 · La carta"
 						title="Ve cada plato en 3D"
 						sub="a tamaño real, sobre su propia mesa."
 						screens={['05_menu']}
@@ -360,9 +382,9 @@ export const SaasDemo = () => {
 					/>
 				</TransitionSeries.Sequence>
 				<TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={tr} />
-				<TransitionSeries.Sequence name="4 Pedido" durationInFrames={SCENES[4]}>
+				<TransitionSeries.Sequence name="4 Pedido" durationInFrames={SCENES[6]}>
 					<Step
-						step="4 · El pedido"
+						step="6 · El pedido"
 						title="Pide desde la mesa"
 						sub="y la IA le sugiere el postre."
 						screens={['06_chat', '09_pedido_sent']}
@@ -371,9 +393,9 @@ export const SaasDemo = () => {
 					/>
 				</TransitionSeries.Sequence>
 				<TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={tr} />
-				<TransitionSeries.Sequence name="5 Pago" durationInFrames={SCENES[5]}>
+				<TransitionSeries.Sequence name="5 Pago" durationInFrames={SCENES[7]}>
 					<Step
-						step="5 · La cuenta"
+						step="7 · La cuenta"
 						title="Paga y deja propina"
 						sub="sin esperar al mozo con la cuenta."
 						screens={['12b_tip15', '14_paid']}
@@ -382,9 +404,9 @@ export const SaasDemo = () => {
 					/>
 				</TransitionSeries.Sequence>
 				<TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={tr} />
-				<TransitionSeries.Sequence name="6 Vuelve" durationInFrames={SCENES[6]}>
+				<TransitionSeries.Sequence name="6 Vuelve" durationInFrames={SCENES[8]}>
 					<Step
-						step="6 · Vuelve"
+						step="8 · Vuelve"
 						title="Reseña en Google y WhatsApp"
 						sub="que le recuerda su cupón y lo trae de vuelta."
 						screens={['15_resena', '18_wa']}
@@ -393,11 +415,11 @@ export const SaasDemo = () => {
 					/>
 				</TransitionSeries.Sequence>
 				<TransitionSeries.Transition presentation={fade()} timing={tr} />
-				<TransitionSeries.Sequence name="Panel" durationInFrames={SCENES[7]}>
+				<TransitionSeries.Sequence name="Panel" durationInFrames={SCENES[9]}>
 					<Owner />
 				</TransitionSeries.Sequence>
 				<TransitionSeries.Transition presentation={slide({direction: 'from-bottom'})} timing={tr} />
-				<TransitionSeries.Sequence name="Cierre" durationInFrames={SCENES[8]}>
+				<TransitionSeries.Sequence name="Cierre" durationInFrames={SCENES[10]}>
 					<Cta />
 				</TransitionSeries.Sequence>
 			</TransitionSeries>

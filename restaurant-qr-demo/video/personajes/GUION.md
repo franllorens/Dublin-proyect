@@ -1,6 +1,6 @@
 # Video 1: con personajes, en el restaurante
 
-Formato: vertical 9:16, ~50 s, para Reels/TikTok/Shorts.
+Formato: vertical 9:16, ~55 s, para Reels/TikTok/Shorts.
 
 ## Versión animada (hecha)
 
@@ -14,6 +14,7 @@ Composición `Personajes` en `src/Personajes.tsx`. Render: `out/video-personajes
 - Voz en off de un locutor rioplatense (`public/per/vo0.wav` a `vo8.wav`, una por escena), generada con `openai/gpt-audio` (voz `ash`) por OpenRouter. Textos en `tools/locucion.txt`; para rehacer una: `python3 tools/locucion.py "texto" crudo.wav ash`, después recortar silencios, acelerar 1,1× y normalizar:
   `ffmpeg -i crudo.wav -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.1,highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5,aresample=44100" -ac 2 public/per/voN.wav`.
   Si cambia la duración de una toma, ajustar su escena en `P_SCENES`. La música va baja (0,11) para que se entienda el locutor.
+- Escena del Wi‑Fi y la tarjeta en el Wallet (después del QR): Tomás pide la clave del Wi‑Fi, María ya la copió y guarda la tarjeta en el Wallet. Va sin locutor porque la clave de OpenRouter no tenía saldo para otra toma (pide USD 0,50 libres para generar audio); los diálogos van en globos. Si se suma saldo, la frase prevista es: "Y de paso tiene el Wi‑Fi, la carta y su tarjeta de puntos en el Wallet… sin bajar ninguna app." (guardarla como `public/per/vo_wallet.wav` y ponerla en `VO[2]`).
 - La protagonista se llama María porque las pantallas de la app dicen "Mary".
 
 Render: `npx remotion render Personajes out/video-personajes-resto-qr.mp4` (en la nube, con `--browser-executable` apuntando al Chrome headless preinstalado).

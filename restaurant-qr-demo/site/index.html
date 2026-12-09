@@ -84,6 +84,69 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @media(max-width:899px){.stage{grid-template-columns:minmax(0,1fr);gap:0}.phonecol{position:static;display:flex;justify-content:center}.stage[data-v=owner] .phonecol{display:none}.stage[data-v=diner] .side{display:none}}
 @media(max-width:600px){.stage{padding-top:16px}.phone{width:100%;max-width:420px;height:min(760px,calc(100svh - 40px));min-height:620px;border-radius:40px;padding:8px}.scr{border-radius:33px}}
 </style>
+
+<style>
+/* table home */
+.hub{flex:1;overflow:auto;background:#f6f1ea;padding:14px 14px 18px;display:flex;flex-direction:column;gap:10px;position:relative}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;color:#f7ecd8;background:radial-gradient(120% 90% at 100% 0%,#a3303f 0,#7a1f2b 45%,#4d111b 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23f3d48b' stroke-width='1.4'%3E%3Cpath d='M8 52 C 20 40, 30 34, 52 8'/%3E%3Cellipse cx='22' cy='38' rx='7' ry='3' transform='rotate(-45 22 38)'/%3E%3Cellipse cx='34' cy='26' rx='7' ry='3' transform='rotate(-45 34 26)'/%3E%3Cellipse cx='30' cy='36' rx='6' ry='2.6' transform='rotate(35 30 36)'/%3E%3Cellipse cx='42' cy='22' rx='6' ry='2.6' transform='rotate(35 42 22)'/%3E%3C/g%3E%3C/svg%3E")}
+.hero>*{position:relative}
+.mono{width:46px;height:46px;border-radius:50%;background:#f7ecd8;color:#7a1f2b;display:grid;place-items:center;font:700 18px/1 Fraunces,Georgia,serif;box-shadow:0 0 0 3px rgba(243,212,139,.45)}
+.hero h2{font:700 30px/1.05 Fraunces,Georgia,serif;margin:12px 0 2px;color:#fff}
+.hero p{margin:0;font-size:13.5px;color:#f3d48b;font-weight:600}
+.hero .hi{position:absolute;right:16px;top:18px;font-size:12px;font-weight:600;color:#f7ecd8;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 10px}
+.tile{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #ebe3d9;border-radius:18px;padding:12px 14px;color:var(--k);font:inherit;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.tile .ic{width:44px;height:44px;border-radius:13px;background:#f6ede4;display:grid;place-items:center;color:#7a1f2b}
+.tile .ic svg{width:22px;height:22px}
+.tile b{display:block;font-size:16px;font-weight:700}
+.tile small{display:block;font-size:12.5px;color:var(--m);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile em{font-style:normal;font-size:12.5px;font-weight:700;color:#7a1f2b;white-space:nowrap}
+.tile.hl{border:2px solid #c9a24d;background:linear-gradient(100deg,#fffaf0,#fff 60%)}
+.tile.hl em{background:#111;color:#fff;border-radius:999px;padding:6px 10px}
+.tile.ok em{color:var(--g)}
+.soc{display:flex;gap:8px;flex-wrap:wrap}
+.soc button{border:1px solid #ddd2c6;background:#fff;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;color:var(--k);min-height:38px}
+.hub .note{margin-top:2px}
+.hub>*{flex:none}
+.toast{position:absolute;left:50%;bottom:34px;translate:-50% 0;background:#1b1714;color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:999px;white-space:nowrap;z-index:6;animation:up .25s ease-out}
+button.pill{border:0;font-family:inherit}
+/* wallet pass */
+.wl{position:absolute;inset:0;z-index:7;background:#0d0d0f;color:#fff;display:flex;flex-direction:column;padding:52px 16px 20px;animation:fadein .25s ease-out}
+@keyframes fadein{from{opacity:0}}
+.wl .wt{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.wl .wt b{font-size:22px}
+.wl .wt button{background:none;border:0;color:#5ea8ff;font:600 16px Inter,sans-serif;min-height:40px}
+.pass{position:relative;border-radius:16px;overflow:hidden;color:#f7ecd8;background:linear-gradient(160deg,#8f2737 0%,#6d1a27 55%,#4a0f19 100%);box-shadow:0 20px 40px -18px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08)}
+.pass::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,240,200,.18) 48%,transparent 56%);animation:sheen 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,30%{transform:translateX(-40%)}70%,100%{transform:translateX(40%)}}
+.pass .ph{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.pass .pl{width:30px;height:30px;border-radius:50%;background:#f7ecd8;color:#7a1f2b;display:grid;place-items:center;font:700 13px/1 Fraunces,Georgia,serif}
+.pass .pn{font:700 19px/1 Fraunces,Georgia,serif;flex:1}
+.pass .pp{text-align:right}
+.pass small{display:block;font-size:9.5px;letter-spacing:.09em;font-weight:700;color:#e9c46a;text-transform:uppercase}
+.pass .pp b{font-size:22px;line-height:1}
+.pass .strip{position:relative;height:104px;background:radial-gradient(90% 120% at 20% 0%,#b8414f 0,#7a1f2b 60%);padding:14px 16px;overflow:hidden}
+.pass .strip::before{content:"";position:absolute;inset:0;opacity:.16;background-image:inherit}
+.pass .strip h4{font:700 15px/1.2 Fraunces,Georgia,serif;color:#fff;margin:0 0 9px;position:relative}
+.stamps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;position:relative}
+.stamps i{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(247,236,216,.55);display:grid;place-items:center}
+.stamps i.on{border:0;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e9b949 55%,#b9852a);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.stamps i.on svg{width:60%;height:60%}
+.stamps i.gift{border-style:solid;border-color:#e9c46a}
+.pass .pf{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
+.pass .pf b{display:block;font-size:15px;font-weight:600;color:#fff;margin-top:2px}
+.pass .pq{margin:14px auto 16px;width:max-content;background:#fff;border-radius:10px;padding:10px 10px 6px;text-align:center}
+.pass .pq svg{width:104px;height:104px;display:block}
+.pass .pq span{display:block;color:#1b1714;font:600 11px Inter,sans-serif;margin-top:4px;letter-spacing:.06em}
+.pass.slot{animation:slot .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes slot{0%{transform:translateY(-30px) scale(1.04)}55%{transform:translateY(8px) scale(.98)}100%{transform:none}}
+.awb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;border:1px solid #444;background:#000;color:#fff;border-radius:12px;min-height:50px;font:600 16px Inter,sans-serif}
+.awb svg{width:30px;height:22px}
+.gwb{display:block;width:100%;margin-top:8px;border:1px solid #333;background:#1c1c1f;color:#ddd;border-radius:12px;min-height:44px;font:600 14px Inter,sans-serif}
+.wmsg{margin:16px 4px 0;font-size:13.5px;line-height:1.45;color:#cfcfd4;text-align:center}
+.wmsg b{color:#7ee2a0}
+.tk .awb{margin-top:14px}
+</style>
 <main class="stage" id="stage" data-v="diner">
   <div class="phonecol">
     <div class="phone"><div class="scr" id="scr"></div><div class="arv" id="arv" hidden></div></div>
@@ -348,9 +411,10 @@ const MENU=[
 const CATS=['From our bakery','Starters','Mains','Desserts','Coffee','Drinks'];
 const COURSES=['Starters','Mains','Desserts','Coffee'];
 const SERVER='Lucas';
-const STEPS=[['mesa','Scan'],['oferta','Offer'],['datos','Details'],['cupon','Coupon'],['menu','AI menu'],['pedido','Order'],['pago','Pay & tip'],['resena','Review'],['whatsapp','WhatsApp'],['canje','Redeem & points']];
+const STEPS=[['mesa','Scan'],['home','Table home'],['oferta','Offer'],['datos','Details'],['cupon','Coupon'],['menu','AI menu'],['pedido','Order'],['pago','Pay & tip'],['resena','Review'],['whatsapp','WhatsApp'],['canje','Redeem & points']];
 const NOTES={
  mesa:['Every table has its own QR','The system knows which table and which day each contact came from.'],
+ home:['The table home: a reason to scan','Menu, Wi\u2011Fi, loyalty card and Google review in one place, with no app to download. The Wi\u2011Fi alone gets most tables to scan, and every scan is a chance to win the guest back.'],
  oferta:['The offer comes before the menu','It is the one moment a guest happily hands over their number: in exchange for a concrete gift.'],
  datos:['Name, WhatsApp and birthday','With explicit consent to receive messages. Without that box ticked, nothing is sent.'],
  cupon:['A unique code with an expiry date','14 days give the guest a concrete reason to come back. The owner panel already shows it as an active coupon.'],
@@ -369,7 +433,7 @@ const SEED=[
  {n:'Jordan Price',w:'(555) 010-9925',o:'QR table 5',c:'JP-5W8N',st:'v',pt:0},
  {n:'Vanessa Reid',w:'(555) 013-3378',o:'QR table 9',c:'VR-3K6D',st:'a',pt:80}
 ];
-const S={consent:true,step:'mesa',view:'diner',tab:'carta',name:'',phone:'',email:'',bday:'',code:'',err:'',cart:[],rounds:[],toServer:false,done:false,declined:false,upsold:[],chat:[],busy:false,tipPct:null,tipAmt:0,tipOpen:false,tipLate:false,payOpen:false,paying:false,paid:false,paidTotal:0,rating:0,review:'',posted:false,wa:[],q:0,redeemed:false,points:120,shared:false,contacts:SEED.map(x=>({...x})),priv:[],vmsg:'',vok:true};
+const S={consent:true,step:'mesa',wifi:false,walletOpen:false,inWallet:false,slot:false,offerSeen:false,toast:'',view:'diner',tab:'carta',name:'',phone:'',email:'',bday:'',code:'',err:'',cart:[],rounds:[],toServer:false,done:false,declined:false,upsold:[],chat:[],busy:false,tipPct:null,tipAmt:0,tipOpen:false,tipLate:false,payOpen:false,paying:false,paid:false,paidTotal:0,rating:0,review:'',posted:false,wa:[],q:0,redeemed:false,points:120,shared:false,contacts:SEED.map(x=>({...x})),priv:[],vmsg:'',vok:true};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const usd=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
@@ -418,15 +482,19 @@ function upsell(){
 function go(st){
  if(S.arOpen)closeAR();
  const i=STEPS.findIndex(s=>s[0]===st);
- if(i>=3)makeContact();
- if(i>=6&&!S.rounds.length)seedOrder();
+ const at=k=>STEPS.findIndex(s=>s[0]===k);
+ if(i>=at('cupon'))makeContact();
+ if(i>=at('pago')&&!S.rounds.length)seedOrder();
+ if(st==='oferta')S.offerSeen=true;
+ S.walletOpen=false;
+ if(st==='home'&&!S.offerSeen)setTimeout(()=>{if(S.step==='home'&&!S.offerSeen&&!S.walletOpen)go('oferta')},1600);
  if(st==='whatsapp'&&!S.wa.length)S.wa.push({d:'Today',t:`Thanks for dining with us, ${first()}! Your free starter for next time is active: ${S.code}. Valid until ${dmy(plus(14))}.`});
  S.step=st;S.err='';S.tipOpen=false;S.payOpen=false;render();
  const ch=document.querySelector('.chip.on');if(ch)ch.scrollIntoView({block:'nearest',inline:'center'});
  const ap=$('#scr .app');if(ap)ap.scrollTop=0;
 }
 
-function scrHead(right){return `<div class="ah"><span class="brand">Nonna Lia</span>${right||'<span class="pill">Table 7</span>'}</div>`}
+function scrHead(right){return `<div class="ah"><span class="brand">Nonna Lia</span>${right||'<button class="pill" data-act="go" data-s="home">Table 7</button>'}</div>`}
 const CUBE='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l5.6 3.1v6.2L8 14.2l-5.6-3.1V4.9z"/><path d="M2.4 4.9L8 8l5.6-3.1M8 8v6.2"/></svg>';
 function itRow(m,mode){const inC=S.cart.includes(m.id);
  const btn=mode==='order'?`<button class="ord" data-act="upsend" data-id="${m.id}" aria-label="Order ${esc(m.n)} now">Order</button>`:`<button class="add ${inC?'in':''}" data-act="add" data-id="${m.id}" aria-label="${inC?'Remove':'Add'} ${esc(m.n)}">${inC?'✓':'+'}</button>`;
@@ -435,9 +503,41 @@ function upCard(){const u=upsell();if(!u)return '';
  return `<div class="up"><div class="lb">Nonna Lia assistant</div><h4>${esc(u.h)}</h4><p>${esc(u.p)}</p><div class="pick">${itRow(item(u.pick),'order')}</div><div class="card">${u.items.map(id=>itRow(item(id),'order')).join('')}</div><button class="link" data-act="decline">${u.last?'No thanks, that’s everything':'Not right now'}</button></div>`}
 const ST=[['Sent to kitchen','s0'],['Preparing','s1'],['Served','s2']];
 
+
+const ICO={
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>',
+ wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.4a3 3 0 0 1 4 0"/><circle cx="12" cy="19.3" r="1.2" fill="currentColor" stroke="none"/></svg>',
+ card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 14.5h4" stroke-linecap="round"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>'};
+const AWICON='<svg viewBox="0 0 30 22" aria-hidden="true"><rect x="1" y="1" width="28" height="20" rx="4" fill="#fff"/><rect x="3" y="3.5" width="24" height="5" rx="1.5" fill="#f2b134"/><rect x="3" y="7.5" width="24" height="5" rx="1.5" fill="#57b36a"/><rect x="3" y="11.5" width="24" height="5" rx="1.5" fill="#4a90e2"/><path d="M1 13h9c1.5 0 2 2.5 5 2.5s3.5-2.5 5-2.5h9v4a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4z" fill="#1b1714"/></svg>';
+const WIFI={ssid:'NonnaLia_Guests',pw:'pasta2026'};
+function hubHtml(){
+ const n=first();
+ const card=S.inWallet?['In your Wallet · '+S.points+' pts','Open']:[S.code?'Your free starter is inside':'Stamps and a free dessert','Add to Wallet'];
+ return `<div class="hub"><div class="hero"><div class="mono">NL</div><span class="hi">Table 7</span><h2>Nonna Lia</h2><p>${n?'Hi '+esc(n)+' · ':''}Trattoria · Tonight with ${SERVER}</p></div>
+ <button class="tile" data-act="go" data-s="menu"><span class="ic">${ICO.menu}</span><span><b>Menu</b><small>Every dish in 3D · ask the AI</small></span><em>View</em></button>
+ <button class="tile ${S.wifi?'ok':''}" data-act="wifi"><span class="ic">${ICO.wifi}</span><span><b>Wi‑Fi</b><small>${WIFI.ssid}${S.wifi?' · '+WIFI.pw:''}</small></span><em>${S.wifi?'Copied ✓':'Copy password'}</em></button>
+ <button class="tile hl" data-act="wallet"><span class="ic">${ICO.card}</span><span><b>Loyalty card</b><small>${card[0]}</small></span><em>${card[1]}</em></button>
+ <button class="tile" data-act="go" data-s="resena"><span class="ic">${ICO.star}</span><span><b>How was tonight?</b><small>Tell us in 10 seconds</small></span><em>Rate</em></button>
+ <div class="soc"><button data-act="go" data-s="resena">★ Google review</button><button data-act="toast" data-t="Opens @nonnalia.trattoria on Instagram">Instagram</button><button data-act="go" data-s="pago">Pay the bill</button></div>
+ <p class="note">No app to download. It all opens in the browser.</p></div>${S.toast?`<div class="toast">${esc(S.toast)}</div>`:''}`}
+const FORK='<svg viewBox="0 0 24 24" fill="none" stroke="#6d1a27" stroke-width="2.4" stroke-linecap="round"><path d="M8 3v7a3 3 0 0 0 6 0V3M11 3v18M17 3c-2 2-2 7 0 8v10"/></svg>';
+function passHtml(){
+ const visits=S.redeemed?2:1;
+ const st=Array.from({length:8},(_,k)=>k<visits?`<i class="on">${FORK}</i>`:k===7?'<i class="gift"></i>':'<i></i>').join('');
+ return `<div class="pass ${S.slot?'slot':''}"><div class="ph"><span class="pl">NL</span><span class="pn">Nonna Lia</span><span class="pp"><small>Points</small><b>${S.points}</b></span></div>
+ <div class="strip"><h4>${visits} of 8 visits · the 8th dessert is on us</h4><div class="stamps">${st}</div></div>
+ <div class="pf"><div><small>Member</small><b>${esc(S.name||'Guest')}</b></div><div><small>Next reward</small><b>Free dessert</b></div></div>
+ ${S.code?`<div class="pf"><div><small>Your gift</small><b>Free starter</b></div><div><small>Code</small><b>${esc(S.code)}</b></div></div>`:''}
+ <div class="pq">${QR}<span>${esc(S.code||'NL-MEMBER')}</span></div></div>`}
+function walletHtml(){
+ return `<div class="wl" role="dialog" aria-label="Loyalty card"><div class="wt"><b>${S.inWallet?'Wallet':'Loyalty card'}</b><button data-act="walletclose">Done</button></div>${passHtml()}
+ ${S.inWallet?`<p class="wmsg"><b>✓ Added to Apple Wallet.</b><br>It updates by itself with every visit, and pops up on your lock screen when you're near Nonna Lia.</p>`:`<button class="awb" data-act="addwallet">${AWICON}Add to Apple Wallet</button><button class="gwb" data-act="addwallet">Add to Google Wallet</button>`}</div>`}
+
 const SCR={
- mesa:()=>`<div class="mesa"><div><div class="tent"><span class="brand">Nonna Lia</span>${QR}<p>Scan to view the menu</p></div><button class="btn" data-act="go" data-s="oferta">Scan the QR code</button></div></div>`,
- oferta:()=>`${scrHead()}<div class="skel">${'<div></div>'.repeat(12)}</div><div class="load"><i></i></div><div class="dim"></div><div class="sheet anim" role="dialog" aria-label="Welcome offer">${GIFT}<small>A gift before you order</small><h3>Would you like a free starter on your next visit?</h3><button class="btn" data-act="go" data-s="datos">Yes, please!</button><button class="btn ghost" data-act="skip">Maybe later</button></div>`,
+ mesa:()=>`<div class="mesa"><div><div class="tent"><span class="brand">Nonna Lia</span>${QR}<p>Scan to view the menu</p></div><button class="btn" data-act="go" data-s="home">Scan the QR code</button></div></div>`,
+ home:()=>hubHtml(),
+ oferta:()=>`${hubHtml()}<div class="dim"></div><div class="sheet anim" role="dialog" aria-label="Welcome offer">${GIFT}<small>A gift before you order</small><h3>Would you like a free starter on your next visit?</h3><button class="btn" data-act="go" data-s="datos">Yes, please!</button><button class="btn ghost" data-act="skip">Maybe later</button></div>`,
  datos:()=>`${scrHead('<span class="pill">Your gift</span>')}<form class="pad f" id="df" novalidate><h2 style="font-size:26px">Claim your free starter</h2><p class="note" style="text-align:left;margin-top:6px">We'll send it to your WhatsApp for your next visit.</p>
  <label for="fn">Full name</label><input type="text" id="fn" value="${esc(S.name)}" autocomplete="name">
  <label for="fp">WhatsApp number</label><input type="tel" id="fp" value="${esc(S.phone)}" placeholder="(555) 000-0000" autocomplete="tel">
@@ -445,7 +545,7 @@ const SCR={
  <label for="fb">Birthday</label><input type="date" id="fb" value="${esc(S.bday)}">
  <label class="chk"><input type="checkbox" id="fc" ${S.consent?'checked':''}> I agree to receive messages from Nonna Lia on WhatsApp. I can unsubscribe anytime.</label>
  ${S.err?`<p class="err">${esc(S.err)}</p>`:''}<button class="btn" type="submit">Get my gift</button><button class="link" type="button" data-act="fill">Fill with sample details</button></form>`,
- cupon:()=>`${scrHead('<span class="pill">Your gift</span>')}<div class="pad"><h2 style="font-size:26px">Your reward is ready</h2><div class="tk"><h3>Free starter</h3><div class="who">For ${esc(first())} · on your next visit</div><hr><div class="note" style="margin-bottom:8px">Your unique code</div><div class="code">${esc(S.code)}</div></div><div class="dots" aria-hidden="true">${'<i></i>'.repeat(14)}</div><p class="note">Valid for 14 days, until ${dmy(plus(14))}. We've also sent it to your WhatsApp.</p><div style="height:18px"></div><button class="btn" data-act="go" data-s="menu">View the menu</button></div>`,
+ cupon:()=>`${scrHead('<span class="pill">Your gift</span>')}<div class="pad"><h2 style="font-size:26px">Your reward is ready</h2><div class="tk"><h3>Free starter</h3><div class="who">For ${esc(first())} · on your next visit</div><hr><div class="note" style="margin-bottom:8px">Your unique code</div><div class="code">${esc(S.code)}</div>${S.inWallet?'<p class="note" style="margin-top:12px;color:var(--g);font-weight:600">✓ Saved in your Apple Wallet card</p>':`<button class="awb" data-act="wallet">${AWICON}Add to Apple Wallet</button>`}</div><div class="dots" aria-hidden="true">${'<i></i>'.repeat(14)}</div><p class="note">Valid for 14 days, until ${dmy(plus(14))}. We've also sent it to your WhatsApp.</p><div style="height:18px"></div><button class="btn" data-act="go" data-s="menu">View the menu</button></div>`,
  menu:()=>{
   const body=S.tab==='carta'?`<div class="arnew"><span class="arbadge">AR</span><span><b>See any dish on your table</b>Tap “View on your table” to place it in 3D, at real size.</span></div>`+CATS.map(c=>`<div class="cat">${c}</div>`+MENU.filter(m=>m.c===c).map(m=>itRow(m)).join('')).join(''):`<div class="chat">${S.chat.length?S.chat.map(chatHtml).join(''):`<div class="ai"><div class="lb">Nonna Lia assistant</div><p>Hi${first()?' '+esc(first()):''}! Ask me about allergens, vegetarian options or what to order tonight.</p></div>`}</div>`;
   const bar=S.cart.length?`<div class="cart"><span>${S.cart.length} ${S.cart.length>1?'items':'item'} · <b>${usd(cartTot())}</b></span><button data-act="go" data-s="pedido">Review order</button></div>`:S.rounds.length?`<div class="cart alt"><span>${S.rounds.length} ${S.rounds.length>1?'rounds':'round'} ordered · <b>${usd(sub())}</b></span><button data-act="go" data-s="pedido">My table</button></div>`:'';
@@ -611,7 +711,7 @@ function redeem(code){const c=S.contacts.find(x=>x.c===code);
  return[`Redeemed: free starter for ${c.n}. +50 points.`,true]}
 
 function renderSide(){
- const n=S.arOpen?['The menu in AR, on the guest\u2019s own table','Each dish appears in 3D at real size, turning on the table, with steam on hot plates. On a phone, \u201cSee it on my real table\u201d opens the camera and places the dish on the actual table at real size.']:NOTES[S.step];$('#now').innerHTML=`<h2>${esc(n[0])}</h2><p>${esc(n[1])}</p>`;
+ const n=S.walletOpen?['A loyalty card in Apple Wallet','Stamps, points and the free-starter code live in the guest\u2019s Wallet, with no app. The card updates itself after every visit and shows on the lock screen when the guest is near the restaurant: a reminder that costs nothing to send.']:S.arOpen?['The menu in AR, on the guest\u2019s own table','Each dish appears in 3D at real size, turning on the table, with steam on hot plates. On a phone, \u201cSee it on my real table\u201d opens the camera and places the dish on the actual table at real size.']:NOTES[S.step];$('#now').innerHTML=`<h2>${esc(n[0])}</h2><p>${esc(n[1])}</p>`;
  const mine=S.contacts.filter(c=>c.me).length,can=S.contacts.filter(c=>c.st==='c').length-2;
  const upv=S.upsold.reduce((a,id)=>a+item(id).p,0);
  const K=[['Contacts captured this month',412+mine,'+38 this week',0],['AI upsell revenue this month',4870+upv,'1 in 3 tables accepts one',1],['Coupons redeemed',138+can,'33% of those issued',0],['New Google reviews',57+(S.posted?1:0),'4.6 average',0]];
@@ -633,19 +733,25 @@ function render(){
  const ac=document.activeElement&&document.activeElement.id;
  const keep={};['aq','rv','tc'].forEach(id=>{const el=document.getElementById(id);if(el)keep[id]=el.value});
  const ap=$('#scr .app'),top=ap?ap.scrollTop:0,mb=$('#mb'),mtop=mb?mb.scrollTop:0;
- $('#scr').innerHTML=`<div class="notch"></div><div class="sb"><span>8:41</span><i></i></div>`+`<div class="app">${SCR[S.step]()}</div><div class="home"></div>`;
+ $('#scr').innerHTML=`<div class="notch"></div><div class="sb"><span>8:41</span><i></i></div>`+`<div class="app">${SCR[S.step]()}</div><div class="home"></div>`+(S.walletOpen?walletHtml():'');
  Object.keys(keep).forEach(id=>{const el=document.getElementById(id);if(el&&!el.value)el.value=keep[id]});
  const ap2=$('#scr .app');if(ap2)ap2.scrollTop=top;const mb2=$('#mb');if(mb2)mb2.scrollTop=mtop;
  if(ac&&['aq','rv','tc'].includes(ac)){const a=document.getElementById(ac);if(a)a.focus()}
  $('#stage').dataset.v=S.view;$('#v-diner').setAttribute('aria-pressed',S.view==='diner');$('#v-owner').setAttribute('aria-pressed',S.view==='owner');
  renderSide();const w=$('#wa');if(w)w.scrollTop=w.scrollHeight}
 
+let toastT;function toast(t){S.toast=t;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast='';render()},2200)}
 function setTip(p){const s=sub();if(p==='c'){const v=parseFloat(($('#tc')||{}).value)||0;S.tipPct='c';S.tipAmt=Math.max(0,Math.round(v*100)/100)}else{S.tipPct=p;S.tipAmt=Math.round(s*p)/100}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='go')go(b.dataset.s);
  else if(a==='view'){S.view=b.dataset.v;render()}
- else if(a==='skip'){S.tab='carta';go('menu')}
+ else if(a==='skip'){go('home')}
+ else if(a==='wifi'){S.wifi=true;try{navigator.clipboard.writeText(WIFI.pw).catch(()=>{})}catch(err){}toast('Wi\u2011Fi password copied: '+WIFI.pw)}
+ else if(a==='toast')toast(b.dataset.t)
+ else if(a==='wallet'){S.walletOpen=true;render()}
+ else if(a==='walletclose'){S.walletOpen=false;render()}
+ else if(a==='addwallet'){S.inWallet=true;S.slot=true;render();S.slot=false}
  else if(a==='fill'){fillTest();S.err='';render()}
  else if(a==='tab'){S.tab=b.dataset.t;render()}
  else if(a==='add'){const id=+b.dataset.id;S.cart=S.cart.includes(id)?S.cart.filter(x=>x!==id):S.cart.concat(id);render()}
